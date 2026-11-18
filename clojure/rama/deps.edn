@@ -1,0 +1,7 @@
+{:deps {org.clojure/clojure {:mvn/version "1.12.4"}
+        com.rpl/rama     {:mvn/version "1.9.0"}
+        com.rpl/rama-helpers {:mvn/version "0.10.0"}}
+ :mvn/repos {"releases" {:url "https://nexus.redplanetlabs.com/repository/maven-public-releases"}}
+ :aliases
+ {:sample {:main-opts ["sample.clj"]}
+  :word-count {:main-opts ["main.clj"]}}}

@@ -1,0 +1,24 @@
+(ns sample
+  (:require [com.rpl.rama.path :refer [transform MAP-VALS ALL]]))
+
+(def data {:a [{:aa 1 :bb 2}
+               {:cc 3}]
+           :b [{:dd 4}]})
+
+;; Manual Clojure
+(defn map-vals [m afn]
+  (->> m (map (fn [[k v]] [k (afn v)])) (into (empty m))))
+
+(println "Manual Clojure transformation:")
+(prn (map-vals data
+       (fn [v]
+         (mapv
+           (fn [m]
+             (map-vals
+               m
+               (fn [v] (if (even? v) (inc v) v))))
+           v))))
+
+;; Specter / Rama Path
+(println "\nSpecter (Rama Path) transformation:")
+(prn (transform [MAP-VALS ALL MAP-VALS even?] inc data))
