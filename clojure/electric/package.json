@@ -1,0 +1,17 @@
+{
+  "name": "electric-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real-time reactive full-stack application using Hyperfiddle Electric Clojure, Ring, Jetty, and Bun",
+  "scripts": {
+    "dev": "clojure -A:dev -X dev/-main",
+    "dev:client": "bunx shadow-cljs watch dev",
+    "build": "clojure -X:build:prod build-client",
+    "build:uberjar": "clojure -X:build:prod uberjar :build/jar-name \"electric-pulse.jar\"",
+    "start": "clojure -M:prod -m prod",
+    "clean": "rm -rf .cpcache .shadow-cljs target resources/public/electric_pulse/js resources/electric-manifest.edn"
+  },
+  "devDependencies": {
+    "shadow-cljs": "^2.26.2"
+  }
+}
