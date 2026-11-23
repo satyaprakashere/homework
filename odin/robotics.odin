@@ -2,7 +2,7 @@
 package main
 
 import "core:fmt"
-import "core:sync/barrier"
+// import "core:sync/barrier"
 import "core:thread"
 import "core:time"
 
@@ -123,7 +123,7 @@ process_intellect :: proc(engine: ^Hierarchy_Engine, dt: f64) {
 	// Level 2: Synthesizes mind vectors to evaluate decisions & logical paths
 	engine.state.intellect_decision = engine.state.mind_focus_vector * engine.state.consciousness_bias
 	engine.nodes[.Intellect].tick_count += 1
-	
+
 	fmt.printfln("[TICK: INTELLECT] Period: 100ms | Decision Value: %.4f", engine.state.intellect_decision)
 }
 
@@ -131,9 +131,9 @@ process_memory :: proc(engine: ^Hierarchy_Engine, dt: f64) {
 	// Level 3: Stores decision snapshots into persistent state
 	engine.state.memory_record_id += 1
 	engine.nodes[.Memory].tick_count += 1
-	
+
 	fmt.printfln("==========================================================")
-	fmt.printfln("[TICK: MEMORY] Period: 1s | Logged Record #%d | Intellect State: %.4f", 
+	fmt.printfln("[TICK: MEMORY] Period: 1s | Logged Record #%d | Intellect State: %.4f",
 		engine.state.memory_record_id, engine.state.intellect_decision)
 	fmt.printfln("==========================================================")
 }
@@ -144,7 +144,7 @@ process_consciousness :: proc(engine: ^Hierarchy_Engine, dt: f64) {
 	engine.nodes[.Consciousness].tick_count += 1
 
 	fmt.printfln("**********************************************************")
-	fmt.printfln("[ROOT: CONSCIOUSNESS] Period: 10s | Synchronized State Shift! Global Bias: %.2f", 
+	fmt.printfln("[ROOT: CONSCIOUSNESS] Period: 10s | Synchronized State Shift! Global Bias: %.2f",
 		engine.state.consciousness_bias)
 	fmt.printfln("**********************************************************")
 }
@@ -236,7 +236,7 @@ main :: proc() {
 	fmt.println("\n>>> Simulation Complete. Final Execution Telemetry: <<<")
 	for lvl in Timescale_Level {
 		node := engine.nodes[lvl]
-		fmt.printfln("Layer [%-20s] | Period: %-8v | Total Ticks: %d", 
+		fmt.printfln("Layer [%-20s] | Period: %-8v | Total Ticks: %d",
 			node.name, node.tick_period, node.tick_count)
 	}
 }

@@ -1,4 +1,4 @@
-﻿namespace FSharpLearning
+namespace FSharpLearning
 
 module Program =
 
@@ -57,7 +57,7 @@ module Program =
         | "domain" | "types" -> 
             DomainModeling.run ()
             0
-        | "matching" | "patterns" -> 
+        | "matching" | "patterns" | "patternmatching" -> 
             PatternMatching.run ()
             0
         | "units" | "measures" -> 
