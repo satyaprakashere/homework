@@ -3,6 +3,7 @@ package metal_appkit
 import "core:fmt"
 import "core:sys/darwin/Foundation"
 import "vendor:darwin/Metal"
+import "vendor:darwin/AppKit"
 import "vendor:darwin/QuartzCore"
 
 SHADER_SOURCE := `
@@ -31,12 +32,12 @@ fragment float4 fragment_main(VertexOut in [[stage_in]]) {
 
 main :: proc() {
 	// Explicitly reference namespaces instead of 'using'
-	app := Foundation.Application_sharedApplication()
+	app := AppKit.Application.sharedApplication()
 	app->setActivationPolicy(.Regular)
 	app->activateIgnoringOtherApps(true)
 
 	rect := Foundation.Rect{{0, 0}, {800, 600}}
-	window := Foundation.Window_alloc()->initWithContentRect(
+	window := AppKit.Window.alloc()->initWithContentRect(
 		rect,
 		{.Titled, .Closable, .Resizable},
 		.Buffered,
@@ -48,7 +49,7 @@ main :: proc() {
 	device := Metal.CreateSystemDefaultDevice()
 
 	// Setup Metal Layer
-	metal_layer := QuartzCore.MetalLayer_layer()
+	metal_layer := QuartzCore.MetalLayer.layer()
 	metal_layer->setDevice(device)
 	metal_layer->setPixelFormat(.BGRA8Unorm)
 
@@ -59,7 +60,7 @@ main :: proc() {
 
 	// Library & Pipeline Setup
 	//	err: ^Foundation.Error
-	source_str := Foundation.String_initWithOdinString(Foundation.String_alloc(), SHADER_SOURCE)
+	source_str := Foundation.String_initWithOdinString(Foundation.String.alloc(), SHADER_SOURCE)
 	library, err := device->newLibraryWithSource(source_str, nil)
 	if library == nil {
 		fmt.panicf("Shader error: %s", err->localizedDescription())
@@ -68,7 +69,7 @@ main :: proc() {
 	v_func := library->newFunctionWithName(Foundation.MakeConstantString("vertex_main"))
 	f_func := library->newFunctionWithName(Foundation.MakeConstantString("fragment_main"))
 
-	psd := Metal.RenderPipelineDescriptor_alloc()->init()
+	psd := Metal.RenderPipelineDescriptor.alloc()->init()
 	psd->setVertexFunction(v_func)
 	psd->setFragmentFunction(f_func)
 	psd->colorAttachments()->object(0)->setPixelFormat(.BGRA8Unorm)
@@ -77,10 +78,10 @@ main :: proc() {
 	queue := device->newCommandQueue()
 
 	// Main Loop
-	for Foundation.Window_isResizable(window) {
+	for AppKit.Window_isResizable(window) {
 		for {
 			event := app->nextEventMatchingMask(
-				Foundation.EventMaskAny,
+				AppKit.EventMaskAny,
 				Foundation.Date_distantPast(),
 				Foundation.DefaultRunLoopMode,
 				true,
@@ -92,7 +93,7 @@ main :: proc() {
 		drawable := metal_layer->nextDrawable()
 		if drawable == nil do continue
 
-		pass := Metal.RenderPassDescriptor_renderPassDescriptor()
+		pass := Metal.RenderPassDescriptor.renderPassDescriptor()
 		ca := pass->colorAttachments()->object(0)
 		ca->setClearColor(Metal.ClearColor{0.1, 0.1, 0.1, 1.0})
 		ca->setLoadAction(.Clear)

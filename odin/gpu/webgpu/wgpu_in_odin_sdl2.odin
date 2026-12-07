@@ -6,7 +6,6 @@ import "core:fmt"
 import "vendor:sdl2"
 import "vendor:wgpu"
 import "vendor:wgpu/sdl2glue"
-
 import "base:runtime"
 
 OS :: struct {

@@ -17,8 +17,7 @@ OS :: struct {
 
 State :: struct {
 	ctx:             runtime.Context,
-	os:              OS,
-	instance:        wgpu.Instance,
+	os:              OS,	instance:        wgpu.Instance,
 	surface:         wgpu.Surface,
 	adapter:         wgpu.Adapter,
 	device:          wgpu.Device,
