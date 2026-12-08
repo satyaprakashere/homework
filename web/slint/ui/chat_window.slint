@@ -1,0 +1,262 @@
+import { Button, LineEdit, ScrollView } from "std-widgets.slint";
+
+export struct ChatMessageData {
+    sender_name: string,
+    message_text: string,
+    timestamp_text: string,
+    is_outgoing: bool,
+}
+
+export struct ChannelSummaryData {
+    channel_identifier: string,
+    channel_title: string,
+    channel_subtitle: string,
+    is_selected: bool,
+}
+
+export component ChatWindow inherits Window {
+    title: "संवाद — स्थानीय सन्देशालय (Slint)";
+    preferred-width: 920px;
+    preferred-height: 640px;
+    min-width: 680px;
+    min-height: 480px;
+    background: #0f172a;
+
+    in-out property <[ChannelSummaryData]> channel_list;
+    in-out property <[ChatMessageData]> active_messages;
+    in-out property <string> active_channel_title: "शास्त्रार्थ";
+    in-out property <string> active_channel_subtitle: "वैदिक एवं दार्शनिक संवाद";
+    in-out property <string> draft_message_text: "";
+    in-out property <string> status_banner_text: "सक्रिय (स्थानीय)";
+
+    callback send_message_requested(string);
+    callback channel_selected(string);
+    callback clear_channel_requested();
+
+    HorizontalLayout {
+
+        // Sidebar: Channel Selection (मनस्)
+        Rectangle {
+            width: 260px;
+            background: #111827;
+            border-width: 1px;
+            border-color: #1f2937;
+
+            VerticalLayout {
+                padding: 16px;
+                spacing: 12px;
+
+                VerticalLayout {
+                    spacing: 4px;
+                    Text {
+                        text: "संवाद";
+                        color: #f59e0b;
+                        font-size: 22px;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: root.status_banner_text;
+                        color: #94a3b8;
+                        font-size: 12px;
+                    }
+                }
+
+                Rectangle {
+                    height: 1px;
+                    background: #1f2937;
+                }
+
+                Text {
+                    text: "संवाद कक्ष";
+                    color: #cbd5e1;
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+
+                ScrollView {
+                    vertical-stretch: 1;
+                    VerticalLayout {
+                        alignment: start;
+                        spacing: 6px;
+
+                        for channel_item in root.channel_list : Rectangle {
+                            height: 56px;
+                            border-radius: 8px;
+                            background: channel_item.is_selected ? #1e293b : (channel_touch.has-hover ? #172033 : transparent);
+                            border-width: channel_item.is_selected ? 1px : 0px;
+                            border-color: #f59e0b;
+
+                            channel_touch := TouchArea {
+                                clicked => {
+                                    root.channel_selected(channel_item.channel_identifier);
+                                }
+                            }
+
+                            VerticalLayout {
+                                padding-left: 12px;
+                                padding-right: 12px;
+                                padding-top: 8px;
+                                padding-bottom: 8px;
+                                spacing: 2px;
+                                alignment: center;
+
+                                Text {
+                                    text: channel_item.channel_title;
+                                    color: channel_item.is_selected ? #fbbf24 : #f8fafc;
+                                    font-size: 14px;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                                Text {
+                                    text: channel_item.channel_subtitle;
+                                    color: #94a3b8;
+                                    font-size: 11px;
+                                    overflow: elide;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Main Conversation Area (बाह्यकरण)
+        VerticalLayout {
+            horizontal-stretch: 1;
+
+            // Conversation Header
+            Rectangle {
+                height: 64px;
+                background: #1e293b;
+                border-width: 1px;
+                border-color: #334155;
+
+                HorizontalLayout {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                    alignment: space-between;
+
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 2px;
+                        Text {
+                            text: root.active_channel_title;
+                            color: #f8fafc;
+                            font-size: 16px;
+                            font-weight: 700;
+                        }
+                        Text {
+                            text: root.active_channel_subtitle;
+                            color: #94a3b8;
+                            font-size: 12px;
+                        }
+                    }
+
+                    HorizontalLayout {
+                        alignment: center;
+                        Button {
+                            text: "इतिहास स्वच्छ करें";
+                            clicked => {
+                                root.clear_channel_requested();
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Message History Viewport
+            Rectangle {
+                vertical-stretch: 1;
+                background: #0f172a;
+
+                ScrollView {
+                    width: 100%;
+                    height: 100%;
+
+                    VerticalLayout {
+                        alignment: start;
+                        padding: 20px;
+                        spacing: 12px;
+
+                        for message_item in root.active_messages : HorizontalLayout {
+                            alignment: message_item.is_outgoing ? end : start;
+
+                            Rectangle {
+                                max-width: 520px;
+                                border-radius: 12px;
+                                background: message_item.is_outgoing ? #b45309 : #1e293b;
+                                border-width: 1px;
+                                border-color: message_item.is_outgoing ? #d97706 : #334155;
+
+                                VerticalLayout {
+                                    padding-left: 14px;
+                                    padding-right: 14px;
+                                    padding-top: 10px;
+                                    padding-bottom: 10px;
+                                    spacing: 4px;
+
+                                    HorizontalLayout {
+                                        spacing: 8px;
+                                        alignment: space-between;
+
+                                        Text {
+                                            text: message_item.sender_name;
+                                            color: message_item.is_outgoing ? #fef3c7 : #fbbf24;
+                                            font-size: 11px;
+                                            font-weight: 700;
+                                        }
+                                        Text {
+                                            text: message_item.timestamp_text;
+                                            color: message_item.is_outgoing ? #fde68a : #94a3b8;
+                                            font-size: 10px;
+                                        }
+                                    }
+
+                                    Text {
+                                        text: message_item.message_text;
+                                        color: #f8fafc;
+                                        font-size: 14px;
+                                        wrap: word-wrap;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Composer Bar
+            Rectangle {
+                height: 72px;
+                background: #1e293b;
+                border-width: 1px;
+                border-color: #334155;
+
+                HorizontalLayout {
+                    padding: 14px;
+                    spacing: 10px;
+                    alignment: center;
+
+                    message_input := LineEdit {
+                        horizontal-stretch: 1;
+                        placeholder-text: "अपना सन्देश यहाँ लिखें...";
+                        text <=> root.draft_message_text;
+                        accepted(submitted_text) => {
+                            root.send_message_requested(submitted_text);
+                            root.draft_message_text = "";
+                        }
+                    }
+
+                    Button {
+                        text: "प्रेषित करें";
+                        primary: true;
+                        clicked => {
+                            root.send_message_requested(root.draft_message_text);
+                            root.draft_message_text = "";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
