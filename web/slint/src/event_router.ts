@@ -1,6 +1,6 @@
-import { formatTimestamp, MemoryStore } from "./memory_store";
-import { ReasonEngine } from "./reason_engine";
-import type { SlintChatWindowInstance } from "./types";
+import { formatTimestamp, MemoryStore } from "./memory_store.ts";
+import { ReasonEngine } from "./reason_engine.ts";
+import type { SlintChatWindowInstance } from "./types.ts";
 
 const LOCAL_USER_DISPLAY_NAME = "आप";
 

@@ -1,8 +1,8 @@
 import * as slint from "slint-ui";
-import { EventRouter } from "./event_router";
-import { MemoryStore } from "./memory_store";
-import { ReasonEngine } from "./reason_engine";
-import type { SlintChatWindowInstance } from "./types";
+import { EventRouter } from "./event_router.ts";
+import { MemoryStore } from "./memory_store.ts";
+import { ReasonEngine } from "./reason_engine.ts";
+import type { SlintChatWindowInstance } from "./types.ts";
 
 interface LoadedChatModule {
     ChatWindow: new () => SlintChatWindowInstance;

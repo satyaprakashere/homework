@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>home</title>
+  <style>
+
+/* Baseline Rekursion Spatial Layout & Component Primitives */
+:root {
+  --rek-bg: #0d1117;
+  --rek-surface: #161b22;
+  --rek-surface-glass: rgba(22, 27, 34, 0.78);
+  --rek-surface-hover: #21262d;
+  --rek-border: #30363d;
+  --rek-border-subtle: rgba(240, 246, 252, 0.1);
+  --rek-text: #f0f6fc;
+  --rek-text-muted: #8b949e;
+  --rek-primary: #58a6ff;
+  --rek-primary-hover: #79b8ff;
+  --rek-accent: #2ea043;
+  --rek-danger: #f85149;
+  --rek-radius-sm: 6px;
+  --rek-radius: 10px;
+  --rek-radius-lg: 16px;
+  --rek-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --rek-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --rek-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--rek-bg);
+  color: var(--rek-text);
+  font-family: var(--rek-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Spatial Layout Primitives */
+.rek-row { display: flex; flex-direction: row; }
+.rek-col { display: flex; flex-direction: column; }
+.rek-stack { display: grid; }
+.rek-stack.rek-row { display: flex; flex-direction: row; }
+.rek-stack.rek-col { display: flex; flex-direction: column; }
+.rek-cluster { display: flex; flex-direction: row; flex-wrap: wrap; }
+.rek-grid { display: grid; }
+.rek-frame { overflow: hidden; position: relative; }
+.rek-spacer { flex: 1 1 auto; }
+.rek-avatar { display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 9999px; }
+.rek-text { display: inline-block; }
+
+/* Rich Component Primitives */
+.rek-card {
+  background: var(--rek-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rek-border);
+  border-radius: var(--rek-radius);
+  padding: 1.25rem;
+  box-shadow: var(--rek-shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.rek-card:hover {
+  border-color: rgba(88, 166, 255, 0.4);
+}
+
+.rek-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(88, 166, 255, 0.15);
+  color: var(--rek-primary);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.rek-divider {
+  border: none;
+  border-top: 1px solid var(--rek-border);
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.rek-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--rek-border);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+}
+.rek-switch::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.rek-switch[aria-checked="true"], .rek-switch.active {
+  background: var(--rek-accent);
+}
+.rek-switch[aria-checked="true"]::after, .rek-switch.active::after {
+  transform: translateX(20px);
+}
+
+.rek-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--rek-surface-hover);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--rek-border);
+}
+.rek-progress > div, .rek-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rek-primary), var(--rek-accent));
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.rek-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--rek-border);
+  padding-bottom: 2px;
+}
+.rek-tab {
+  background: none;
+  border: none;
+  color: var(--rek-text-muted);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  outline: none;
+}
+.rek-tab:hover, .rek-tab:focus-visible {
+  color: var(--rek-text);
+}
+.rek-tab[aria-selected="true"], .rek-tab.active {
+  color: var(--rek-primary);
+  border-bottom-color: var(--rek-primary);
+  font-weight: 600;
+}
+
+.rek-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+}
+
+.rek-dialog {
+  background: var(--rek-surface);
+  border: 1px solid var(--rek-border);
+  border-radius: var(--rek-radius-lg);
+  color: var(--rek-text);
+  padding: 1.5rem;
+  box-shadow: var(--rek-shadow);
+  max-width: 500px;
+  width: 100%;
+}
+
+.rek-accordion {
+  border: 1px solid var(--rek-border);
+  border-radius: var(--rek-radius);
+  overflow: hidden;
+  background: var(--rek-surface);
+}
+
+.rek-virtual-table {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  position: relative;
+  border: 1px solid var(--rek-border);
+  border-radius: var(--rek-radius);
+  background: var(--rek-surface);
+  min-height: 200px;
+}
+
+.rek-tree-view {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0.5rem;
+  font-family: var(--rek-font-sans);
+}
+
+.rek-code-editor {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--rek-font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid var(--rek-border);
+  border-radius: var(--rek-radius);
+  background: #090d13;
+  color: #e6edf3;
+  padding: 1rem;
+  overflow: auto;
+  tab-size: 2;
+  white-space: pre;
+}
+
+
+/* Default Anti-Blank-Page Grey Scaffold (Active when body is empty / <head></head> only) */
+body {
+  background: #2b2f36;
+  color: #e5e7eb;
+}
+.rek-scaffold {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: #2b2f36;
+}
+.rek-scaffold-card {
+  max-width: 36rem;
+  width: 100%;
+  background: #353a43;
+  border: 1px solid #4b525e;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+.rek-scaffold-heading {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+.rek-scaffold-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #9ca3af;
+}
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+/* Loki Core Standard Library Runtime */
+// lib/core_runtime.js - Loki Core Standard Library Runtime
+
+const Result = {
+  ok: (value) => ({ ok: true, value }),
+  err: (error) => ({ ok: false, error }),
+  is_ok: (res) => Boolean(res && res.ok === true),
+  is_err: (res) => Boolean(!res || res.ok !== true),
+  map: (res, fn) => (res && res.ok ? { ok: true, value: fn(res.value) } : res),
+  map_err: (res, fn) => (res && res.ok ? res : { ok: false, error: fn(res.error) }),
+  unwrap: (res) => {
+    if (!res || !res.ok) throw new Error("Called Result.unwrap on an Err value: " + (res ? JSON.stringify(res.error) : "undefined"));
+    return res.value;
+  },
+  unwrap_or: (res, def) => (res && res.ok ? res.value : def),
+  and_then: (res, fn) => (res && res.ok ? fn(res.value) : res)
+};
+
+const Option = {
+  some: (value) => ({ some: true, value }),
+  none: () => ({ some: false }),
+  is_some: (opt) => Boolean(opt && opt.some === true),
+  is_none: (opt) => Boolean(!opt || opt.some !== true),
+  map: (opt, fn) => (opt && opt.some ? { some: true, value: fn(opt.value) } : opt),
+  unwrap: (opt) => {
+    if (!opt || !opt.some) throw new Error("Called Option.unwrap on a None value");
+    return opt.value;
+  },
+  unwrap_or: (opt, def) => (opt && opt.some ? opt.value : def),
+  and_then: (opt, fn) => (opt && opt.some ? fn(opt.value) : opt)
+};
+
+// Array namespace — functional helpers that operate on JS arrays without mutating built-ins
+const Array = function (...args) {
+  return new globalThis.Array(...args);
+};
+Array.isArray = globalThis.Array.isArray.bind(globalThis.Array);
+Array.from = globalThis.Array.from.bind(globalThis.Array);
+Array.of = globalThis.Array.of.bind(globalThis.Array);
+Array.map = (arr, fn) => (globalThis.Array.isArray(arr) ? arr.map(fn) : globalThis.Array.from(arr).map(fn));
+Array.filter = (arr, pred) => (globalThis.Array.isArray(arr) ? arr.filter(pred) : globalThis.Array.from(arr).filter(pred));
+Array.reduce = (arr, fn, init) => (globalThis.Array.isArray(arr) ? arr.reduce(fn, init) : globalThis.Array.from(arr).reduce(fn, init));
+Array.find = (arr, pred) => (globalThis.Array.isArray(arr) ? arr.find(pred) : globalThis.Array.from(arr).find(pred));
+Array.any = (arr, pred) => (globalThis.Array.isArray(arr) ? arr.some(pred) : globalThis.Array.from(arr).some(pred));
+Array.all = (arr, pred) => (globalThis.Array.isArray(arr) ? arr.every(pred) : globalThis.Array.from(arr).every(pred));
+Array.head = (arr) => arr[0];
+Array.tail = (arr) => (globalThis.Array.isArray(arr) ? arr.slice(1) : globalThis.Array.from(arr).slice(1));
+Array.take = (n, arr) => (globalThis.Array.isArray(arr) ? arr.slice(0, n) : globalThis.Array.from(arr).slice(0, n));
+Array.drop = (n, arr) => (globalThis.Array.isArray(arr) ? arr.slice(n) : globalThis.Array.from(arr).slice(n));
+Array.concat = (a, b) => a.concat(b);
+Array.slice = (arr, s, e) => arr.slice(s, e);
+Array.reverse = (arr) => (globalThis.Array.isArray(arr) ? [...arr].reverse() : globalThis.Array.from(arr).reverse());
+Array.sort = (arr, cmp) => (globalThis.Array.isArray(arr) ? [...arr].sort(cmp) : globalThis.Array.from(arr).sort(cmp));
+Array.range = (start, end) => {
+  const r = [];
+  for (let i = start; i < end; i++) r.push(i);
+  return r;
+};
+Array.zip = (a, b) => {
+  const len = Math.min(a.length, b.length);
+  const r = [];
+  for (let i = 0; i < len; i++) r.push([a[i], b[i]]);
+  return r;
+};
+Array.flatten = (arr) => (globalThis.Array.isArray(arr) ? arr.flat() : globalThis.Array.from(arr).flat());
+Object.defineProperty(Array, "length", { value: (arr) => arr.length, writable: true, configurable: true });
+
+// String namespace — functional helpers over strings without mutating built-ins
+const String = function (val) {
+  return globalThis.String(val);
+};
+String.fromCharCode = globalThis.String.fromCharCode.bind(globalThis.String);
+String.raw = globalThis.String.raw.bind(globalThis.String);
+String.split = (str, sep) => globalThis.String(str).split(sep);
+String.join = (arr, sep) => (globalThis.Array.isArray(arr) ? arr.join(sep) : globalThis.Array.from(arr).join(sep));
+String.trim = (str) => globalThis.String(str).trim();
+String.toLowerCase = (str) => globalThis.String(str).toLowerCase();
+String.toUpperCase = (str) => globalThis.String(str).toUpperCase();
+String.contains = (str, sub) => globalThis.String(str).includes(sub);
+String.startsWith = (str, prefix) => globalThis.String(str).startsWith(prefix);
+String.endsWith = (str, suffix) => globalThis.String(str).endsWith(suffix);
+String.slice = (str, s, e) => globalThis.String(str).slice(s, e);
+String.replace = (str, target, repl) => globalThis.String(str).replace(target, repl);
+Object.defineProperty(String, "length", { value: (str) => globalThis.String(str).length, writable: true, configurable: true });
+
+const Task = {
+  sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  resolve: (val) => Promise.resolve(val),
+  reject: (err) => Promise.reject(err),
+  all: (tasks) => Promise.all(tasks),
+  race: (tasks) => Promise.race(tasks)
+};
+
+/* The Elm Architecture Virtual DOM Runtime */
+// lib/tea_runtime.js - The Elm Architecture (TEA) Runtime for Loki
+// Provides a minimal, zero-dependency Virtual DOM and reactive program runner.
+
+(function (global) {
+  // 1. Virtual DOM Constructors
+  function text(content) {
+    return {
+      type: "text",
+      text: content == null ? "" : globalThis.String(content)
+    };
+  }
+
+  function h(tag, props, children) {
+    const flatChildren = [];
+    function flatten(c) {
+      if (c == null) return;
+      if (Array.isArray(c)) {
+        for (let i = 0; i < c.length; i++) flatten(c[i]);
+      } else if (typeof c === "object" && c.type) {
+        flatChildren.push(c);
+      } else {
+        flatChildren.push(text(c));
+      }
+    }
+    flatten(children);
+
+    const flatProps = [];
+    function flattenProps(p) {
+      if (!p) return;
+      if (Array.isArray(p)) {
+        for (let i = 0; i < p.length; i++) flattenProps(p[i]);
+      } else if (typeof p === "object") {
+        flatProps.push(p);
+      }
+    }
+    flattenProps(props);
+
+    let key = undefined;
+    for (let i = 0; i < flatProps.length; i++) {
+      const p = flatProps[i];
+      if (p && p.type === "key") {
+        key = p.value;
+      } else if (p && p.type === undefined && p.key !== undefined) {
+        key = p.key;
+      }
+    }
+
+    return {
+      type: "element",
+      tag: globalThis.String(tag).toLowerCase(),
+      props: flatProps,
+      children: flatChildren,
+      key: key
+    };
+  }
+
+  // 2. Attribute & Event Helpers
+  function attr(key, value) {
+    return { type: "attr", key, value };
+  }
+
+  function class_(name) {
+    return { type: "attr", key: "class", value: name };
+  }
+
+  function id_(name) {
+    return { type: "attr", key: "id", value: name };
+  }
+
+  function style_(st) {
+    return { type: "attr", key: "style", value: st };
+  }
+
+  function placeholder(text) {
+    return { type: "attr", key: "placeholder", value: text };
+  }
+
+  function value(val) {
+    return { type: "prop", key: "value", value: val };
+  }
+
+  function disabled(dis) {
+    return { type: "attr", key: "disabled", value: dis ? "" : null };
+  }
+
+  function type_(t) {
+    return { type: "attr", key: "type", value: t };
+  }
+
+  function checked(chk) {
+    return { type: "prop", key: "checked", value: Boolean(chk) };
+  }
+
+  function href(url) {
+    return { type: "attr", key: "href", value: url };
+  }
+
+  function onClick(msg) {
+    return {
+      type: "event",
+      name: "click",
+      handler: (e) => (typeof msg === "function" ? msg(e) : msg)
+    };
+  }
+
+  function onInput(fn) {
+    return {
+      type: "event",
+      name: "input",
+      handler: (e) => (typeof fn === "function" ? fn(e.target.value) : fn)
+    };
+  }
+
+  function onSubmit(msg) {
+    return {
+      type: "event",
+      name: "submit",
+      handler: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        return typeof msg === "function" ? msg(e) : msg;
+      }
+    };
+  }
+
+  function onCheck(fn) {
+    return {
+      type: "event",
+      name: "change",
+      handler: (e) => (typeof fn === "function" ? fn(e.target.checked) : fn)
+    };
+  }
+
+  function onKeyDown(fn) {
+    return {
+      type: "event",
+      name: "keydown",
+      handler: (e) => (typeof fn === "function" ? fn(e.key) : fn)
+    };
+  }
+
+  // 3. Virtual DOM Message Mapping (Html.map)
+  function mapVNode(transformMsg, vnode) {
+    if (!vnode || typeof vnode !== "object") return vnode;
+    if (vnode.type === "text") return vnode;
+    if (vnode.type === "element") {
+      const newProps = (vnode.props || []).map((p) => {
+        if (!p) return p;
+        if (p.type === "event" && typeof p.handler === "function") {
+          const origHandler = p.handler;
+          return {
+            ...p,
+            handler: (e) => {
+              const res = origHandler(e);
+              return res !== undefined ? transformMsg(res) : undefined;
+            }
+          };
+        }
+        if (typeof p === "object" && p.type === undefined) {
+          const copy = { ...p };
+          for (const k in copy) {
+            if (k.startsWith("on")) {
+              const orig = copy[k];
+              if (typeof orig === "function") {
+                copy[k] = (e) => {
+                  const res = orig(e);
+                  return res !== undefined ? transformMsg(res) : undefined;
+                };
+              } else if (orig !== undefined) {
+                copy[k] = transformMsg(orig);
+              }
+            }
+          }
+          return copy;
+        }
+        return p;
+      });
+      const newChildren = (vnode.children || []).map((child) => mapVNode(transformMsg, child));
+      return {
+        ...vnode,
+        props: newProps,
+        children: newChildren
+      };
+    }
+    return vnode;
+  }
+
+  // 4. HTML Element Tag Generators
+  const htmlTags = [
+    "div", "span", "p", "h1", "h2", "h3", "h4", "h5", "h6",
+    "button", "input", "textarea", "select", "option", "form", "label",
+    "ul", "ol", "li", "table", "tr", "td", "th",
+    "header", "footer", "nav", "section", "main", "article", "aside",
+    "a", "img", "strong", "em", "code", "pre"
+  ];
+
+  const Html = { text, h, map: mapVNode };
+  htmlTags.forEach((tag) => {
+    Html[tag] = (props, children) => h(tag, props, children);
+  });
+
+  // 4. Virtual DOM Diffing and Patching Engine
+  function setDomProp(domNode, key, value) {
+    if (key === "className") key = "class";
+    else if (key === "htmlFor") key = "for";
+
+    if (key === "style" && value && typeof value === "object") {
+      for (const sk in value) {
+        if (sk.startsWith("--")) domNode.style.setProperty(sk, value[sk]);
+        else domNode.style[sk] = value[sk];
+      }
+      return;
+    }
+
+    if (key === "value") {
+      const next = value == null ? "" : globalThis.String(value);
+      if (domNode.value !== next) domNode.value = next;
+      return;
+    }
+    if (key === "checked" || key === "disabled" || key === "selected") {
+      const next = Boolean(value);
+      if (domNode[key] !== next) domNode[key] = next;
+      return;
+    }
+
+    if (value === null || value === undefined || value === false) {
+      domNode.removeAttribute(key);
+      return;
+    }
+    if (value === true) {
+      domNode.setAttribute(key, "");
+      return;
+    }
+    domNode.setAttribute(key, value);
+  }
+
+  function applyProps(domNode, props, dispatch) {
+    domNode._teaHandlers = domNode._teaHandlers || {};
+    if (!props) return;
+
+    for (let i = 0; i < props.length; i++) {
+      const p = props[i];
+      if (!p) continue;
+
+      if (p.type === "attr") {
+        setDomProp(domNode, p.key, p.value);
+      } else if (p.type === "prop") {
+        domNode[p.key] = p.value;
+      } else if (p.type === "event") {
+        const eventName = p.name;
+        domNode._teaHandlers[eventName] = p.handler;
+        if (!domNode._teaListenerBound && !domNode._teaListenerBound?.[eventName]) {
+          domNode._teaListenerBound = domNode._teaListenerBound || {};
+          domNode._teaListenerBound[eventName] = true;
+          domNode.addEventListener(eventName, (e) => {
+            const handler = domNode._teaHandlers[eventName];
+            if (handler) {
+              const msg = handler(e);
+              if (msg !== undefined && dispatch) {
+                dispatch(msg);
+              }
+            }
+          });
+        }
+      } else {
+        // Plain object: { class: "foo", style: { gap: "8px" }, onClick: fn }
+        for (const k in p) {
+          if (k === "type" || k === "key") continue;
+          if (k.startsWith("on")) {
+            const ev = k.slice(2).toLowerCase();
+            const val = p[k];
+            domNode._teaHandlers[ev] = typeof val === "function" ? val : () => val;
+            if (!domNode._teaListenerBound?.[ev]) {
+              domNode._teaListenerBound = domNode._teaListenerBound || {};
+              domNode._teaListenerBound[ev] = true;
+              domNode.addEventListener(ev, (e) => {
+                const handler = domNode._teaHandlers[ev];
+                if (handler) {
+                  const msg = handler(e);
+                  if (msg !== undefined && dispatch) dispatch(msg);
+                }
+              });
+            }
+          } else {
+            setDomProp(domNode, k, p[k]);
+          }
+        }
+      }
+    }
+  }
+
+  function createRealNode(vnode, dispatch) {
+    if (typeof document === "undefined") {
+      // Non-browser fallback dummy object
+      return { _vnode: vnode, nodeType: vnode.type === "text" ? 3 : 1 };
+    }
+    if (vnode.type === "text") {
+      const node = document.createTextNode(vnode.text);
+      node._vnode = vnode;
+      return node;
+    }
+    const elem = document.createElement(vnode.tag);
+    elem._vnode = vnode;
+    applyProps(elem, vnode.props, dispatch);
+    for (let i = 0; i < vnode.children.length; i++) {
+      elem.appendChild(createRealNode(vnode.children[i], dispatch));
+    }
+    return elem;
+  }
+
+  function patch(parentDom, domNode, oldVNode, newVNode, dispatch) {
+    if (!parentDom) return domNode;
+
+    // 1. Creation
+    if (!oldVNode) {
+      const newNode = createRealNode(newVNode, dispatch);
+      parentDom.appendChild(newNode);
+      return newNode;
+    }
+
+    // 2. Removal
+    if (!newVNode) {
+      if (domNode && domNode.parentNode === parentDom) {
+        parentDom.removeChild(domNode);
+      }
+      return null;
+    }
+
+    // 3. Replacement (different type or tag)
+    if (
+      oldVNode.type !== newVNode.type ||
+      oldVNode.tag !== newVNode.tag ||
+      oldVNode.key !== newVNode.key
+    ) {
+      const newNode = createRealNode(newVNode, dispatch);
+      parentDom.replaceChild(newNode, domNode);
+      return newNode;
+    }
+
+    // 4. Update Text Node
+    if (newVNode.type === "text") {
+      if (oldVNode.text !== newVNode.text && domNode) {
+        domNode.nodeValue = newVNode.text;
+      }
+      if (domNode) domNode._vnode = newVNode;
+      return domNode;
+    }
+
+    // 5. Update Element Node
+    if (!domNode) return createRealNode(newVNode, dispatch);
+    applyProps(domNode, newVNode.props, dispatch);
+
+    // Reconcile Children
+    const oldChildren = oldVNode.children || [];
+    const newChildren = newVNode.children || [];
+    const maxLen = Math.max(oldChildren.length, newChildren.length);
+    const childNodes = Array.from(domNode.childNodes || []);
+
+    for (let i = 0; i < maxLen; i++) {
+      patch(
+        domNode,
+        childNodes[i] || null,
+        oldChildren[i] || null,
+        newChildren[i] || null,
+        dispatch
+      );
+    }
+
+    domNode._vnode = newVNode;
+    return domNode;
+  }
+
+  // 5. Commands (Cmd) & Subscriptions (Sub)
+  const Cmd = {
+    none: { type: "none" },
+    msg: (m) => ({ type: "msg", msg: m }),
+    batch: (cmds) => ({ type: "batch", cmds: Array.isArray(cmds) ? cmds : [cmds] }),
+    perform: (proc, result_to_msg) => ({ type: "perform", proc, result_to_msg }),
+    map: (transform, cmd) => {
+      if (!cmd || cmd.type === "none") return Cmd.none;
+      return { type: "map", transform, cmd };
+    }
+  };
+
+  function executeCmd(cmd, dispatch) {
+    if (!cmd || cmd.type === "none") return;
+    if (cmd.type === "msg") {
+      if (typeof queueMicrotask === "function") {
+        queueMicrotask(() => dispatch(cmd.msg));
+      } else {
+        setTimeout(() => dispatch(cmd.msg), 0);
+      }
+    } else if (cmd.type === "batch") {
+      const list = cmd.cmds || [];
+      for (let i = 0; i < list.length; i++) {
+        executeCmd(list[i], dispatch);
+      }
+    } else if (cmd.type === "map") {
+      executeCmd(cmd.cmd, (innerMsg) => {
+        if (innerMsg !== undefined && dispatch) {
+          const transformed = cmd.transform ? cmd.transform(innerMsg) : innerMsg;
+          if (transformed !== undefined) dispatch(transformed);
+        }
+      });
+    } else if (cmd.type === "perform") {
+      try {
+        const res = typeof cmd.proc === "function" ? cmd.proc() : cmd.proc;
+        Promise.resolve(res)
+          .then((val) => {
+            const nextMsg = cmd.result_to_msg ? cmd.result_to_msg(val) : val;
+            if (nextMsg !== undefined) dispatch(nextMsg);
+          })
+          .catch((err) => {
+            if (cmd.result_to_msg) {
+              const nextMsg = cmd.result_to_msg({ error: err });
+              if (nextMsg !== undefined) dispatch(nextMsg);
+            } else {
+              console.error("Cmd error:", err);
+            }
+          });
+      } catch (err) {
+        console.error("Cmd sync error:", err);
+      }
+    }
+  }
+
+  const Sub = {
+    none: { type: "none" },
+    batch: (subs) => ({ type: "batch", subs: Array.isArray(subs) ? subs : [subs] }),
+    every: (intervalMs, tickMsg) => ({
+      type: "every",
+      interval: intervalMs,
+      msg: tickMsg,
+      id: "every_" + intervalMs
+    }),
+    onWindow: (eventName, toMsg) => ({
+      type: "window",
+      event: eventName,
+      toMsg: toMsg,
+      id: "window_" + eventName
+    }),
+    map: (transform, sub) => {
+      if (!sub || sub.type === "none") return Sub.none;
+      return { type: "map", transform, sub };
+    }
+  };
+
+  function flattenSubs(sub, acc = {}, prefix = "", transform = null) {
+    if (!sub || sub.type === "none") return acc;
+    if (sub.type === "batch") {
+      const list = sub.subs || [];
+      for (let i = 0; i < list.length; i++) flattenSubs(list[i], acc, prefix + i + "_", transform);
+    } else if (sub.type === "map") {
+      const composeTransform = transform
+        ? (msg) => (msg !== undefined ? transform(sub.transform(msg)) : undefined)
+        : sub.transform;
+      flattenSubs(sub.sub, acc, prefix + "map_", composeTransform);
+    } else if (sub.id) {
+      const key = prefix + sub.id;
+      const copy = { ...sub, id: key };
+      if (transform) {
+        if (copy.type === "every") {
+          const origMsg = copy.msg;
+          copy.msg = (t) => {
+            const m = typeof origMsg === "function" ? origMsg(t) : origMsg;
+            return m !== undefined ? transform(m) : undefined;
+          };
+        } else if (copy.type === "window") {
+          const origToMsg = copy.toMsg;
+          copy.toMsg = (e) => {
+            const m = typeof origToMsg === "function" ? origToMsg(e) : origToMsg;
+            return m !== undefined ? transform(m) : undefined;
+          };
+        }
+      }
+      acc[key] = copy;
+    }
+    return acc;
+  }
+
+  function reconcileSubs(activeSubs, newSubsTree, dispatch) {
+    const nextSubs = flattenSubs(newSubsTree);
+
+    // Cancel old subscriptions no longer present
+    for (const id in activeSubs) {
+      if (!nextSubs[id]) {
+        const item = activeSubs[id];
+        if (item.timerId) clearInterval(item.timerId);
+        if (item.listener && typeof window !== "undefined") {
+          window.removeEventListener(item.event, item.listener);
+        }
+        delete activeSubs[id];
+      }
+    }
+
+    // Start new subscriptions
+    for (const id in nextSubs) {
+      if (!activeSubs[id]) {
+        const item = { ...nextSubs[id] };
+        if (item.type === "every") {
+          item.timerId = setInterval(() => {
+            const msg = typeof item.msg === "function" ? item.msg(Date.now()) : item.msg;
+            if (msg !== undefined) dispatch(msg);
+          }, item.interval);
+        } else if (item.type === "window" && typeof window !== "undefined") {
+          item.listener = (e) => {
+            const msg = typeof item.toMsg === "function" ? item.toMsg(e) : item.toMsg;
+            if (msg !== undefined) dispatch(msg);
+          };
+          window.addEventListener(item.event, item.listener);
+        }
+        activeSubs[id] = item;
+      }
+    }
+  }
+
+  function toPlainObject(val) {
+    if (val instanceof Map) {
+      const obj = {};
+      for (const [k, v] of val.entries()) {
+        obj[k] = toPlainObject(v);
+      }
+      return obj;
+    }
+    return val;
+  }
+
+  // 6. Application Launchers: App.sandbox & App.element
+  const App = {
+    sandbox: function (cfg) {
+      const config = toPlainObject(cfg);
+      let container = null;
+      if (typeof document !== "undefined") {
+        if (typeof config.node === "string") {
+          container = document.querySelector(config.node);
+        } else if (config.node) {
+          container = config.node;
+        } else {
+          container = document.getElementById("app") || document.body;
+        }
+      }
+
+      let currentModel = toPlainObject(typeof config.init === "function" ? config.init() : config.init);
+      if (config.router && typeof config.router.init === "function") {
+        currentModel = config.router.init(currentModel)[0];
+      }
+
+      let currentVNode = config.view(currentModel);
+      if (typeof currentVNode === "string") currentVNode = rhtml(currentVNode);
+      let rootDom = null;
+
+      function dispatch(msg) {
+        let updateResult;
+        let outMsg = undefined;
+        if (config.router && typeof config.router.handles === "function" && config.router.handles(msg)) {
+          updateResult = config.router.update(msg, currentModel);
+        } else {
+          updateResult = config.update(msg, currentModel);
+        }
+
+        if (Array.isArray(updateResult)) {
+          currentModel = toPlainObject(updateResult[0]);
+          outMsg = updateResult[2];
+        } else {
+          currentModel = toPlainObject(updateResult);
+        }
+
+        let nextVNode = config.view(currentModel);
+        if (typeof nextVNode === "string") nextVNode = rhtml(nextVNode);
+        if (container) {
+          rootDom = patch(container, rootDom, currentVNode, nextVNode, dispatch);
+        }
+        currentVNode = nextVNode;
+
+        if (outMsg !== undefined) {
+          dispatch(outMsg);
+        }
+      }
+
+      if (container) {
+        rootDom = patch(container, null, null, currentVNode, dispatch);
+      }
+
+      return {
+        getModel: () => currentModel,
+        getVNode: () => currentVNode,
+        dispatch: dispatch
+      };
+    },
+
+    element: function (cfg) {
+      const config = toPlainObject(cfg);
+      let container = null;
+      if (typeof document !== "undefined") {
+        if (typeof config.node === "string") {
+          container = document.querySelector(config.node);
+        } else if (config.node) {
+          container = config.node;
+        } else {
+          container = document.getElementById("app") || document.body;
+        }
+      }
+
+      const initResult = typeof config.init === "function" ? config.init() : config.init;
+      let currentModel;
+      let initialCmd;
+      if (Array.isArray(initResult)) {
+        currentModel = toPlainObject(initResult[0]);
+        initialCmd = initResult[1];
+      } else {
+        currentModel = toPlainObject(initResult);
+        initialCmd = Cmd.none;
+      }
+
+      if (config.router && typeof config.router.init === "function") {
+        const [routedModel, routedCmd] = config.router.init(currentModel);
+        currentModel = routedModel;
+        if (routedCmd && routedCmd.type !== "none") {
+          initialCmd = (initialCmd && initialCmd.type !== "none") ? Cmd.batch([initialCmd, routedCmd]) : routedCmd;
+        }
+      }
+
+      function getSubscriptions(model) {
+        const subs = [];
+        if (typeof config.subscriptions === "function") {
+          const s = config.subscriptions(model);
+          if (s && s.type !== "none") subs.push(s);
+        }
+        if (config.router && typeof config.router.subscriptions === "function") {
+          const rs = config.router.subscriptions(model);
+          if (rs && rs.type !== "none") subs.push(rs);
+        }
+        return subs.length === 0 ? Sub.none : (subs.length === 1 ? subs[0] : Sub.batch(subs));
+      }
+
+      let currentVNode = config.view(currentModel);
+      if (typeof currentVNode === "string") currentVNode = rhtml(currentVNode);
+      let rootDom = null;
+      const activeSubs = {};
+
+      function dispatch(msg) {
+        let updateResult;
+        let outMsg = undefined;
+        if (config.router && typeof config.router.handles === "function" && config.router.handles(msg)) {
+          updateResult = config.router.update(msg, currentModel);
+        } else {
+          updateResult = config.update(msg, currentModel);
+        }
+
+        let nextCmd = Cmd.none;
+        if (Array.isArray(updateResult)) {
+          currentModel = toPlainObject(updateResult[0]);
+          nextCmd = updateResult[1];
+          outMsg = updateResult[2];
+        } else {
+          currentModel = toPlainObject(updateResult);
+        }
+
+        let nextVNode = config.view(currentModel);
+        if (typeof nextVNode === "string") nextVNode = rhtml(nextVNode);
+        if (container) {
+          rootDom = patch(container, rootDom, currentVNode, nextVNode, dispatch);
+        }
+        currentVNode = nextVNode;
+
+        reconcileSubs(activeSubs, getSubscriptions(currentModel), dispatch);
+
+        if (nextCmd) {
+          executeCmd(nextCmd, dispatch);
+        }
+        if (outMsg !== undefined) {
+          dispatch(outMsg);
+        }
+      }
+
+      if (container) {
+        rootDom = patch(container, null, null, currentVNode, dispatch);
+      }
+      reconcileSubs(activeSubs, getSubscriptions(currentModel), dispatch);
+      if (initialCmd) {
+        executeCmd(initialCmd, dispatch);
+      }
+
+      return {
+        getModel: () => currentModel,
+        getVNode: () => currentVNode,
+        dispatch: dispatch,
+        stop: () => reconcileSubs(activeSubs, Sub.none, dispatch)
+      };
+    },
+
+    customElement: function (tagName, cfg) {
+      if (typeof customElements === "undefined" || typeof HTMLElement === "undefined") return null;
+      const config = toPlainObject(cfg);
+
+      class TeaCustomElement extends HTMLElement {
+        static get observedAttributes() {
+          return config.observedAttributes || [];
+        }
+
+        connectedCallback() {
+          const mountNode = config.useShadow === false ? this : this.attachShadow({ mode: "open" });
+          const initialProps = {};
+          if (this.attributes) {
+            for (let i = 0; i < this.attributes.length; i++) {
+              const a = this.attributes[i];
+              initialProps[a.name] = a.value;
+            }
+          }
+
+          const appConfig = {
+            ...config,
+            node: mountNode,
+            init: () => (typeof config.init === "function" ? config.init(initialProps) : config.init)
+          };
+
+          this._app = (config.subscriptions || config.initCmd) ? App.element(appConfig) : App.sandbox(appConfig);
+        }
+
+        attributeChangedCallback(name, oldValue, newValue) {
+          if (this._app && typeof config.onAttributeChanged === "function") {
+            const msg = config.onAttributeChanged(name, oldValue, newValue);
+            if (msg !== undefined) {
+              this._app.dispatch(msg);
+            }
+          }
+        }
+
+        disconnectedCallback() {
+          if (this._app && typeof this._app.stop === "function") {
+            this._app.stop();
+          }
+        }
+      }
+
+      if (!customElements.get(tagName)) {
+        customElements.define(tagName, TeaCustomElement);
+      }
+      return TeaCustomElement;
+    }
+  };
+
+  // 7. Hierarchical Components (Sub-Apps & Dynamic Component Lists)
+  //
+  // A sub-app encapsulates an independent Model, Msg, update, view, and subscriptions.
+  // The parent stores the child model under a dedicated key and routes wrapped
+  // child messages via `router.update`. Child messages cannot corrupt or overwrite
+  // parent state or sibling component state.
+  const CHILD_TAG = "$child";
+
+  function isChildMsg(msg) {
+    return msg !== null && typeof msg === "object" && typeof msg[CHILD_TAG] === "string";
+  }
+
+  function childMsg(tag, msg) {
+    return { [CHILD_TAG]: tag, msg: msg };
+  }
+
+  function lift(tag) {
+    return (m) => childMsg(tag, m);
+  }
+
+  function normalizeUpdateResult(result) {
+    if (Array.isArray(result)) {
+      return [toPlainObject(result[0]), result[1] || Cmd.none, result[2]];
+    }
+    return [toPlainObject(result), Cmd.none, undefined];
+  }
+
+  function subApp(key, def) {
+    if (key && typeof key === "object" && def === undefined) {
+      def = key;
+      key = def.key;
+    }
+    if (key === undefined || key === null || key === "") {
+      throw new Error("TEA.subApp requires a component key");
+    }
+    const cfg = toPlainObject(def || {});
+    const tag = globalThis.String(key);
+    const initFn = typeof cfg.init === "function" ? cfg.init : () => cfg.init;
+    const updateFn = cfg.update;
+    const viewFn = cfg.view;
+
+    function start() {
+      const [model, cmd, out] = normalizeUpdateResult(initFn());
+      return [model, Cmd.map(lift(tag), cmd), out];
+    }
+
+    function init() {
+      return start()[0];
+    }
+
+    function view(model, extraProps) {
+      if (typeof viewFn !== "function") return null;
+      return mapVNode(lift(tag), viewFn(model, extraProps));
+    }
+
+    function handles(msg) {
+      return isChildMsg(msg) && msg[CHILD_TAG] === tag;
+    }
+
+    function update(msg, parentModel) {
+      if (!handles(msg)) return [parentModel, Cmd.none, undefined];
+      const childSlice = parentModel ? parentModel[tag] : undefined;
+      const [childModel, cmd, out] = normalizeUpdateResult(updateFn(msg.msg, childSlice));
+      // Strict state isolation: shallow copy parent and ONLY set parent[tag]
+      const nextParent = Object.assign({}, parentModel);
+      nextParent[tag] = childModel;
+      return [nextParent, Cmd.map(lift(tag), cmd), out];
+    }
+
+    function subscriptions(model) {
+      if (typeof cfg.subscriptions !== "function") return Sub.none;
+      return Sub.map(lift(tag), cfg.subscriptions(model));
+    }
+
+    return {
+      key: tag,
+      init,
+      start,
+      view,
+      handles,
+      update,
+      subscriptions
+    };
+  }
+
+  function router(children) {
+    const list = Array.isArray(children) ? children : (children && typeof children === "object" && !children.key ? Object.values(children) : [children]);
+    const byKey = {};
+    for (let i = 0; i < list.length; i++) {
+      const child = list[i];
+      if (!child || child.key === undefined) {
+        throw new Error("TEA.router requires sub-apps created with TEA.subApp");
+      }
+      byKey[child.key] = child;
+    }
+
+    function init(initialParent = {}) {
+      const parent = Object.assign({}, initialParent);
+      const cmds = [];
+      for (const key in byKey) {
+        const child = byKey[key];
+        const [childModel, childCmd] = child.start();
+        parent[key] = childModel;
+        if (childCmd && childCmd.type !== "none") cmds.push(childCmd);
+      }
+      const finalCmd = cmds.length === 0 ? Cmd.none : (cmds.length === 1 ? cmds[0] : Cmd.batch(cmds));
+      return [parent, finalCmd];
+    }
+
+    function handles(msg) {
+      return isChildMsg(msg) && byKey[msg[CHILD_TAG]] !== undefined;
+    }
+
+    function update(msg, parentModel) {
+      if (!handles(msg)) return [parentModel, Cmd.none, undefined];
+      return byKey[msg[CHILD_TAG]].update(msg, parentModel);
+    }
+
+    function view(key, parentModel, extraProps) {
+      if (!byKey[key]) throw new Error("TEA.router has no sub-app with key: " + key);
+      return byKey[key].view(parentModel[key], extraProps);
+    }
+
+    function subscriptions(parentModel) {
+      const subs = [];
+      for (const key in byKey) {
+        const child = byKey[key];
+        if (parentModel && parentModel[key] !== undefined) {
+          const sub = child.subscriptions(parentModel[key]);
+          if (sub && sub.type !== "none") subs.push(sub);
+        }
+      }
+      if (subs.length === 0) return Sub.none;
+      return Sub.batch(subs);
+    }
+
+    return {
+      keys: Object.keys(byKey),
+      init,
+      handles,
+      update,
+      view,
+      subscriptions,
+      get: (k) => byKey[k]
+    };
+  }
+
+  function componentList(prefix, def) {
+    const tag = globalThis.String(prefix);
+    const cfg = toPlainObject(def || {});
+    const updateFn = cfg.update;
+    const viewFn = cfg.view;
+
+    function itemTag(id) {
+      return tag + ":" + id;
+    }
+
+    function itemMsg(id, msg) {
+      return childMsg(itemTag(id), msg);
+    }
+
+    function handles(msg) {
+      return isChildMsg(msg) && typeof msg[CHILD_TAG] === "string" && msg[CHILD_TAG].startsWith(tag + ":");
+    }
+
+    function parseId(msg) {
+      return msg[CHILD_TAG].slice(tag.length + 1);
+    }
+
+    function view(id, itemModel, extraProps) {
+      return mapVNode((m) => itemMsg(id, m), viewFn(itemModel, extraProps));
+    }
+
+    function update(msg, list) {
+      if (!handles(msg)) return [list, Cmd.none, undefined];
+      const id = parseId(msg);
+      let out = undefined;
+      let itemCmd = Cmd.none;
+
+      let nextList;
+      if (Array.isArray(list)) {
+        nextList = list.map((item, idx) => {
+          const matchId = (item && (item.id !== undefined ? globalThis.String(item.id) : globalThis.String(idx)));
+          if (matchId === id) {
+            const res = normalizeUpdateResult(updateFn(msg.msg, item));
+            itemCmd = Cmd.map((m) => itemMsg(id, m), res[1]);
+            out = res[2];
+            return res[0];
+          }
+          return item;
+        });
+      } else if (list && typeof list === "object") {
+        nextList = Object.assign({}, list);
+        if (nextList[id] !== undefined) {
+          const res = normalizeUpdateResult(updateFn(msg.msg, nextList[id]));
+          nextList[id] = res[0];
+          itemCmd = Cmd.map((m) => itemMsg(id, m), res[1]);
+          out = res[2];
+        }
+      } else {
+        nextList = list;
+      }
+      return [nextList, itemCmd, out];
+    }
+
+    return {
+      prefix: tag,
+      handles,
+      itemMsg,
+      view,
+      update
+    };
+  }
+
+  const DEFAULT_SCAFFOLD_HEADINGS = [
+    "अथ श्रीः — Rekursion Workspace",
+    "शुभं भवतु — Sovereign Canvas",
+    "संकल्पः — Live RHTML Scaffold",
+    "नवनिर्माणम् — Default Layout Active",
+    "प्रज्ञा — MicroWeb Surface",
+    "विवेकः — Ready for Content"
+  ];
+
+  function pickScaffoldHeading(seed) {
+    let idx;
+    if (typeof seed === "number" && seed !== 0) {
+      idx = Math.abs(Math.floor(seed)) % DEFAULT_SCAFFOLD_HEADINGS.length;
+    } else {
+      idx = Math.floor(Math.random() * DEFAULT_SCAFFOLD_HEADINGS.length);
+    }
+    return DEFAULT_SCAFFOLD_HEADINGS[idx];
+  }
+
+  function rhtmlDefaultScaffold(opts) {
+    const heading = pickScaffoldHeading(opts && opts.seed);
+    return h("div", [
+      class_("rek-scaffold"),
+      style_("min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#2b2f36;color:#e5e7eb;")
+    ], [
+      h("div", [
+        class_("rek-card rek-scaffold-card"),
+        style_("max-width:36rem;width:100%;background:#353a43;border:1px solid #4b525e;border-radius:12px;padding:2rem;text-align:center;")
+      ], [
+        h("h1", [class_("rek-scaffold-heading")], [text(heading)]),
+        h("p", [class_("rek-scaffold-note")], [text("Default grey scaffold active (empty body detected).")])
+      ])
+    ]);
+  }
+
+  const RHTML_SPATIAL_CLASSES = {
+    row: "rek-row",
+    col: "rek-col",
+    stack: "rek-stack",
+    cluster: "rek-cluster",
+    grid: "rek-grid",
+    frame: "rek-frame",
+    spacer: "rek-spacer",
+    card: "rek-card",
+    badge: "rek-badge",
+    text: "rek-text"
+  };
+
+  function rhtml(markup, opts) {
+    if (markup && typeof markup === "object" && markup.type) return markup;
+    const raw = markup == null ? "" : globalThis.String(markup).trim();
+    const withoutHead = raw
+      .replace(/<!DOCTYPE[^>]*>/gi, "")
+      .replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, "")
+      .replace(/<\/?(html|body)\b[^>]*>/gi, "")
+      .trim();
+
+    if (withoutHead.length === 0) {
+      return rhtmlDefaultScaffold(opts);
+    }
+
+    if (typeof DOMParser !== "undefined") {
+      const doc = new DOMParser().parseFromString("<div>" + withoutHead + "</div>", "text/html");
+      const root = doc.body.firstElementChild;
+      function toVNode(node) {
+        if (node.nodeType === 3) {
+          const val = node.textContent;
+          return val && val.trim().length > 0 ? text(val) : null;
+        }
+        if (node.nodeType !== 1) return null;
+        const origTag = node.tagName.toLowerCase();
+        const spatialCls = RHTML_SPATIAL_CLASSES[origTag];
+        const htmlTag = spatialCls ? (origTag === "badge" || origTag === "text" ? "span" : "div") : origTag;
+        const props = [];
+        let cls = spatialCls || "";
+        for (let i = 0; i < node.attributes.length; i++) {
+          const a = node.attributes[i];
+          if (a.name === "class") {
+            cls = cls ? cls + " " + a.value : a.value;
+          } else if (a.name === "onclick") {
+            props.push(onClick(a.value));
+          } else {
+            props.push(attr(a.name, a.value));
+          }
+        }
+        if (cls) props.push(class_(cls));
+        const kids = [];
+        for (let i = 0; i < node.childNodes.length; i++) {
+          const k = toVNode(node.childNodes[i]);
+          if (k) kids.push(k);
+        }
+        return h(htmlTag, props, kids);
+      }
+      if (root) {
+        const kids = [];
+        for (let i = 0; i < root.childNodes.length; i++) {
+          const k = toVNode(root.childNodes[i]);
+          if (k) kids.push(k);
+        }
+        if (kids.length === 0) return rhtmlDefaultScaffold(opts);
+        return kids.length === 1 ? kids[0] : h("div", [class_("rek-col")], kids);
+      }
+    }
+    return h("div", [class_("rek-col")], [text(withoutHead)]);
+  }
+
+  // 8. Export / Bind to Environment
+  const TEA = {
+    h,
+    text,
+    attr,
+    class: class_,
+    class_,
+    id: id_,
+    id_,
+    style: style_,
+    style_,
+    placeholder,
+    value,
+    disabled,
+    type: type_,
+    type_,
+    checked,
+    href,
+    onClick,
+    onInput,
+    onSubmit,
+    onCheck,
+    onKeyDown,
+    Html,
+    Cmd,
+    Sub,
+    App,
+    component: subApp,
+    subApp,
+    router,
+    componentList,
+    lift,
+    childMsg,
+    isChildMsg,
+    rhtml,
+    map: mapVNode,
+    toPlainObject
+  };
+
+  // Attach elements directly to global for clean DSL access
+  if (typeof global !== "undefined") {
+    global.TEA = TEA;
+    global.Html = Html;
+    global.Cmd = Cmd;
+    global.Sub = Sub;
+    global.App = App;
+    global.subApp = subApp;
+    global.router = router;
+    global.childMsg = childMsg;
+    global.isChildMsg = isChildMsg;
+    global.text = text;
+    global.h = h;
+    global.rhtml = rhtml;
+    global.mapVNode = mapVNode;
+    global.toPlainObject = toPlainObject;
+    global.onClick = onClick;
+    global.onInput = onInput;
+    global.onSubmit = onSubmit;
+    global.onCheck = onCheck;
+    global.onKeyDown = onKeyDown;
+    global.class_ = class_;
+    global.id_ = id_;
+    global.style_ = style_;
+    global.placeholder = placeholder;
+    global.value = value;
+    global.disabled = disabled;
+    global.type_ = type_;
+    global.checked = checked;
+    global.href = href;
+
+    htmlTags.forEach((tag) => {
+      if (typeof global[tag] === "undefined") {
+        global[tag] = Html[tag];
+      }
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = TEA;
+  }
+})(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this);
+
+/* Rekursion Reactive Signals & Surgical DOM Runtime */
+// lang/loki/runtime/signals_runtime.js
+// RekApp Fine-Grained Reactive Graph & Surgical DOM Mutation Substrate (No-VDOM)
+// Inspired by SolidJS, Svelte 5 Runes, and Electric Clojure.
+// Guarantees sub-microsecond direct DOM property updates without virtual tree diffing.
+
+(function (global) {
+  "use strict";
+
+  // ---------------------------------------------------------------------------
+  // 1. Reactive Core: Signals, Computed & Effects
+  // ---------------------------------------------------------------------------
+
+  let activeEffect = null;
+  const effectStack = [];
+  let isBatching = false;
+  const pendingEffects = new Set();
+
+  function untrack(fn) {
+    const prev = activeEffect;
+    activeEffect = null;
+    try {
+      return fn();
+    } finally {
+      activeEffect = prev;
+    }
+  }
+
+  function batch(fn) {
+    if (isBatching) return fn();
+    isBatching = true;
+    try {
+      return fn();
+    } finally {
+      isBatching = false;
+      const effectsToRun = Array.from(pendingEffects);
+      pendingEffects.clear();
+      for (let i = 0; i < effectsToRun.length; i++) {
+        effectsToRun[i].run();
+      }
+    }
+  }
+
+  function createSignal(initialValue) {
+    let value = initialValue;
+    const subscribers = new Set();
+
+    function read() {
+      if (activeEffect !== null) {
+        subscribers.add(activeEffect);
+        activeEffect.dependencies.add(subscribers);
+      }
+      return value;
+    }
+
+    function write(nextValue) {
+      const resolved = typeof nextValue === "function" ? nextValue(value) : nextValue;
+      if (!Object.is(value, resolved)) {
+        value = resolved;
+        if (isBatching) {
+          for (const sub of subscribers) {
+            pendingEffects.add(sub);
+          }
+        } else {
+          // Clone to prevent modification during iteration
+          const toNotify = Array.from(subscribers);
+          for (let i = 0; i < toNotify.length; i++) {
+            toNotify[i].run();
+          }
+        }
+      }
+      return value;
+    }
+
+    return [read, write];
+  }
+
+  function createComputed(fn) {
+    const [read, write] = createSignal(undefined);
+    let initialized = false;
+
+    createEffect(() => {
+      const val = fn();
+      if (!initialized) {
+        initialized = true;
+        write(val);
+      } else {
+        write(val);
+      }
+    });
+
+    return read;
+  }
+
+  function createEffect(fn) {
+    let cleanups = [];
+
+    const effect = {
+      dependencies: new Set(),
+      run() {
+        // Run cleanups from previous execution
+        for (let i = 0; i < cleanups.length; i++) {
+          try {
+            cleanups[i]();
+          } catch (e) {
+            console.error("Signal cleanup error:", e);
+          }
+        }
+        cleanups = [];
+
+        // Clear existing dependency back-references
+        for (const depSet of effect.dependencies) {
+          depSet.delete(effect);
+        }
+        effect.dependencies.clear();
+
+        // Push this effect as active
+        effectStack.push(activeEffect);
+        activeEffect = effect;
+
+        try {
+          fn((cleanupFn) => {
+            if (typeof cleanupFn === "function") {
+              cleanups.push(cleanupFn);
+            }
+          });
+        } finally {
+          activeEffect = effectStack.pop();
+        }
+      },
+      dispose() {
+        for (let i = 0; i < cleanups.length; i++) {
+          cleanups[i]();
+        }
+        cleanups = [];
+        for (const depSet of effect.dependencies) {
+          depSet.delete(effect);
+        }
+        effect.dependencies.clear();
+      }
+    };
+
+    effect.run();
+    return () => effect.dispose();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. Surgical DOM Mutation & Reactive Binding
+  // ---------------------------------------------------------------------------
+
+  function bindText(target, getter) {
+    const node = typeof target === "string" ? document.querySelector(target) : target;
+    if (!node) return () => {};
+
+    // Use a Text node for minimal microsecond paint cost
+    const textNode = node.nodeType === Node.TEXT_NODE ? node : document.createTextNode("");
+    if (node !== textNode) {
+      node.textContent = "";
+      node.appendChild(textNode);
+    }
+
+    return createEffect(() => {
+      const val = typeof getter === "function" ? getter() : getter;
+      textNode.data = val == null ? "" : String(val);
+    });
+  }
+
+  function bindAttr(target, attrName, getter) {
+    const node = typeof target === "string" ? document.querySelector(target) : target;
+    if (!node) return () => {};
+
+    return createEffect(() => {
+      const val = typeof getter === "function" ? getter() : getter;
+      if (val === false || val == null) {
+        node.removeAttribute(attrName);
+      } else {
+        node.setAttribute(attrName, val === true ? "" : String(val));
+      }
+    });
+  }
+
+  function bindClass(target, className, getter) {
+    const node = typeof target === "string" ? document.querySelector(target) : target;
+    if (!node) return () => {};
+
+    return createEffect(() => {
+      const active = typeof getter === "function" ? getter() : getter;
+      node.classList.toggle(className, Boolean(active));
+    });
+  }
+
+  function bindStyle(target, propName, getter) {
+    const node = typeof target === "string" ? document.querySelector(target) : target;
+    if (!node) return () => {};
+
+    return createEffect(() => {
+      const val = typeof getter === "function" ? getter() : getter;
+      if (val == null) {
+        node.style.removeProperty(propName);
+      } else {
+        node.style[propName] = String(val);
+      }
+    });
+  }
+
+  function bindModel(target, [read, write]) {
+    const el = typeof target === "string" ? document.querySelector(target) : target;
+    if (!el) return () => {};
+
+    const isCheckbox = el.type === "checkbox";
+
+    // One-way: Model -> DOM
+    const dispose = createEffect(() => {
+      const val = read();
+      if (isCheckbox) {
+        el.checked = Boolean(val);
+      } else {
+        if (el.value !== String(val ?? "")) {
+          el.value = val == null ? "" : String(val);
+        }
+      }
+    });
+
+    // Opposite-way: DOM -> Model
+    const onInput = (ev) => {
+      if (isCheckbox) {
+        write(el.checked);
+      } else if (el.type === "number") {
+        write(parseFloat(el.value) || 0);
+      } else {
+        write(el.value);
+      }
+    };
+
+    el.addEventListener("input", onInput);
+    el.addEventListener("change", onInput);
+
+    return () => {
+      dispose();
+      el.removeEventListener("input", onInput);
+      el.removeEventListener("change", onInput);
+    };
+  }
+
+  function createList(container, itemsGetter, renderItem, keyFn = (item, idx) => idx) {
+    const parent = typeof container === "string" ? document.querySelector(container) : container;
+    if (!parent) return () => {};
+
+    const itemMap = new Map(); // key -> { node, dispose }
+
+    return createEffect(() => {
+      const items = itemsGetter() || [];
+      const newKeys = new Set();
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        const key = keyFn(item, i);
+        newKeys.add(key);
+
+        let entry = itemMap.get(key);
+        if (!entry) {
+          let cleanup;
+          const node = renderItem(item, i, (fn) => (cleanup = fn));
+          entry = { node, cleanup };
+          itemMap.set(key, entry);
+          fragment.appendChild(node);
+        } else {
+          fragment.appendChild(entry.node);
+        }
+      }
+
+      // Remove stale items
+      for (const [key, entry] of itemMap.entries()) {
+        if (!newKeys.has(key)) {
+          if (entry.node.parentNode) {
+            entry.node.parentNode.removeChild(entry.node);
+          }
+          if (entry.cleanup) entry.cleanup();
+          itemMap.delete(key);
+        }
+      }
+
+      parent.appendChild(fragment);
+    });
+  }
+
+  function createVirtualList(container, itemsGetter, itemHeight, renderItem) {
+    if (!container) return;
+    container.style.position = "relative";
+    container.style.overflowY = "auto";
+
+    const totalHeightDiv = document.createElement("div");
+    totalHeightDiv.style.width = "100%";
+    totalHeightDiv.style.pointerEvents = "none";
+    totalHeightDiv.style.position = "absolute";
+    totalHeightDiv.style.top = "0";
+    totalHeightDiv.style.left = "0";
+
+    const contentDiv = document.createElement("div");
+    contentDiv.style.width = "100%";
+    contentDiv.style.position = "absolute";
+    contentDiv.style.top = "0";
+    contentDiv.style.left = "0";
+
+    container.appendChild(totalHeightDiv);
+    container.appendChild(contentDiv);
+
+    const [scrollSignal, setScrollSignal] = createSignal(0);
+
+    container.addEventListener(
+      "scroll",
+      () => setScrollSignal(container.scrollTop),
+      { passive: true }
+    );
+
+    return createEffect(() => {
+      const items = itemsGetter() || [];
+      const currentScroll = scrollSignal();
+      const containerH = container.clientHeight || 400;
+      const totalH = items.length * itemHeight;
+      totalHeightDiv.style.height = totalH + "px";
+
+      const startIdx = Math.max(0, Math.floor(currentScroll / itemHeight) - 2);
+      const visibleCount = Math.ceil(containerH / itemHeight) + 4;
+      const endIdx = Math.min(items.length, startIdx + visibleCount);
+
+      contentDiv.style.transform = `translateY(${startIdx * itemHeight}px)`;
+      contentDiv.innerHTML = "";
+
+      for (let i = startIdx; i < endIdx; i++) {
+        const rowNode = renderItem(items[i], i);
+        if (rowNode) {
+          rowNode.style.height = itemHeight + "px";
+          contentDiv.appendChild(rowNode);
+        }
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Export to Global Scope
+  // ---------------------------------------------------------------------------
+
+  const RekSignals = {
+    createSignal,
+    createComputed,
+    createEffect,
+    batch,
+    untrack,
+    bindText,
+    bindAttr,
+    bindClass,
+    bindStyle,
+    bindModel,
+    createList,
+    createVirtualList
+  };
+
+  // Expose directly on globalThis and namespace
+  if (typeof globalThis !== "undefined") {
+    globalThis.createSignal = createSignal;
+    globalThis.createComputed = createComputed;
+    globalThis.createEffect = createEffect;
+    globalThis.batch = batch;
+    globalThis.untrack = untrack;
+    globalThis.bindText = bindText;
+    globalThis.bindAttr = bindAttr;
+    globalThis.bindClass = bindClass;
+    globalThis.bindStyle = bindStyle;
+    globalThis.bindModel = bindModel;
+    globalThis.createList = createList;
+    globalThis.createVirtualList = createVirtualList;
+    globalThis.RekSignals = RekSignals;
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = RekSignals;
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+  </script>
+
+  <script type="module">
+
+
+// Auto-generated View function from RHTML template
+function view(model) {
+  return h("div", [class_("rek-scaffold")], [h("div", [class_("rek-card rek-scaffold-card")], [h("h1", [class_("rek-scaffold-heading")], [text("अथ श्रीः — Rekursion Workspace")]), h("p", [class_("rek-scaffold-note")], [text("Default grey scaffold active (empty body detected).")])])]);
+}
+
+// Auto-mount Reactive Application
+const __rek_init = (typeof init !== 'undefined') ? init : ((typeof init_model !== 'undefined') ? init_model : (() => ({})));
+const __rek_update = (typeof update !== 'undefined') ? update : ((msg, model) => model);
+if (typeof App !== 'undefined' && typeof view !== 'undefined') {
+  App.sandbox({ init: __rek_init, update: __rek_update, view, node: "#app" });
+}
+
+// Constructive Univalence: Live HMR State Migration Hook
+if (typeof window !== 'undefined') {
+  window.__rek_univalent_migrate = (typeof __rek_univalent_migrate === 'function')
+    ? __rek_univalent_migrate
+    : ((oldState) => oldState);
+  if (window.__rek_hot_state) {
+    try { window.__rek_hot_state = window.__rek_univalent_migrate(window.__rek_hot_state); } catch (e) {}
+  }
+}
+  </script>
+</body>
+</html>

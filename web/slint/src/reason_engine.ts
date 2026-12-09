@@ -1,4 +1,4 @@
-import type { ConversationChannelRecord, MessageValidationResult } from "./types";
+import type { ConversationChannelRecord, MessageValidationResult } from "./types.ts";
 
 const MAXIMUM_MESSAGE_LENGTH = 2000;
 

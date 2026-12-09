@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as slint from "slint-ui";
-import { EventRouter } from "../src/event_router";
-import { MemoryStore } from "../src/memory_store";
-import { ReasonEngine } from "../src/reason_engine";
-import type { SlintChatWindowInstance } from "../src/types";
+import { EventRouter } from "../src/event_router.ts";
+import { MemoryStore } from "../src/memory_store.ts";
+import { ReasonEngine } from "../src/reason_engine.ts";
+import type { SlintChatWindowInstance } from "../src/types.ts";
 
 describe("ReasonEngine", () => {
     const reasonEngine = new ReasonEngine();

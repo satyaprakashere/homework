@@ -4,7 +4,7 @@ import type {
     ConversationChannelRecord,
     SlintChannelSummaryData,
     SlintChatMessageData,
-} from "./types";
+} from "./types.ts";
 
 /**
  * Formats a Date into an explicit 24-hour HH:MM timestamp string.

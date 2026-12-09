@@ -19,7 +19,10 @@ A local-first, zero-telemetry desktop chat application built with the **Slint** 
 | `ui/chat_window.slint` | बाह्यकरण | Declarative Slint UI components and layout. |
 
 ## Prerequisites
-- [Bun](https://bun.sh/) (`>= 1.0`) or Node.js (`>= 20`)
+- [Node.js](https://nodejs.org/) (`>= 22.6`, native TypeScript execution & full `libuv` support for `slint.runEventLoop()`)
+- [Bun](https://bun.sh/) (`>= 1.0`, used for package installation and `bun test`)
+
+> **Note**: Bun currently panics on `uv_backend_fd` when `slint.runEventLoop()` runs, so `bun run start` delegates execution to Node.js (`node src/main.ts`).
 
 ## Running the App
 ```bash
