@@ -1,0 +1,52 @@
+/* ========================================================================== */
+/* RCSS Dialect: Design Tokens, Nesting & Directional Box Shorthands          */
+/* File: rcss/rcss_design_tokens.rcss                                         */
+/* Parsed by Rekursion's MicroWeb CSS cascade engine (lang/rcss).             */
+/* ========================================================================== */
+
+:root {
+  --surface-canvas: #0f172a;
+  --surface-panel: #1e293b;
+  --accent-primary: #3b82f6;
+  --accent-hover: #2563eb;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-subtle: #334155;
+  --radius-card: 12;
+  --radius-pill: 9999;
+}
+
+.workspace-root {
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, sans-serif;
+  px: 24;
+  py: 20;
+}
+
+.header-bar {
+  background: var(--surface-panel);
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-card);
+  px: 16;
+  py: 12;
+
+  & .title {
+    font-size: 18;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  & .badge {
+    background: var(--accent-primary);
+    color: var(--text-primary);
+    border-radius: var(--radius-pill);
+    font-size: 12;
+    px: 10;
+    py: 4;
+
+    &:hover {
+      background: var(--accent-hover);
+    }
+  }
+}

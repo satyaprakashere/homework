@@ -1,0 +1,18 @@
+-- =============================================================================
+-- QPure Dialect: Quantum Random Bit & Pauli-X Flip
+-- File: qpure/qpure_superposition_qrng.qp
+-- Prepares a |1> state and a |+> superposition state, then measures both.
+-- =============================================================================
+
+let prepareBasisAndSuperposition : () -> (Qubit, Qubit) = \() ->
+  let zeroQubit = alloc() in
+  let flippedQubit = X zeroQubit in
+  let randomQubit = alloc() in
+  let hadamardQubit = H randomQubit in
+  (flippedQubit, hadamardQubit)
+
+let main : Dist (Bool, Bool) =
+  let (basisQubit, superposedQubit) = prepareBasisAndSuperposition () in
+  let deterministicBit = measure basisQubit in
+  let randomBit = measure superposedQubit in
+  (deterministicBit, randomBit)

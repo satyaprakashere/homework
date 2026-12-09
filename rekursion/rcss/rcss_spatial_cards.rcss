@@ -1,0 +1,44 @@
+/* ========================================================================== */
+/* RCSS Dialect: Spatial Cards & Interactive Controls                         */
+/* File: rcss/rcss_spatial_cards.rcss                                         */
+/* Demonstrates nested state selectors and unitless MicroWeb metrics.         */
+/* ========================================================================== */
+
+.metric-card {
+  background: #1e293b;
+  border-color: #334155;
+  border-radius: 10;
+  px: 16;
+  py: 14;
+
+  & .metric-label {
+    color: #94a3b8;
+    font-size: 12;
+    font-weight: 500;
+  }
+
+  & .metric-value {
+    color: #38bdf8;
+    font-size: 24;
+    font-weight: 700;
+  }
+
+  &:hover {
+    border-color: #38bdf8;
+  }
+}
+
+.action-button {
+  background: #3b82f6;
+  color: #ffffff;
+  border-radius: 8;
+  font-size: 14;
+  font-weight: 600;
+  px: 16;
+  py: 10;
+  cursor: pointer;
+
+  &:hover {
+    background: #2563eb;
+  }
+}

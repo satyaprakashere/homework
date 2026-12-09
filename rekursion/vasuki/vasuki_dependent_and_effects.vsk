@@ -1,0 +1,41 @@
+-- =============================================================================
+-- Vasuki Dialect (वासुकि): Dependent GADTs, Lazy Streams & Algebraic Effects
+-- File: vasuki/vasuki_dependent_and_effects.vsk
+-- Demonstrates indexed type families, lazy sequences, and effect handlers.
+-- =============================================================================
+
+package main
+
+-- 1. Indexed Dependent GADT (Length-Indexed Vector)
+type Vect length elementType union (Nat, Type) -> Type where
+  Nil  : Vect 0 elementType
+  Cons : Vect succ(length) elementType record
+    head elementType
+    tail Vect length elementType
+
+sampleVector = Cons 42 Nil
+firstElement = sampleVector.head
+
+-- 2. Sum Types & Shorthand Unions
+type Color = Red | Green | Blue
+type Outcome valueType errorType = Ok valueType | Err errorType
+
+selectedColor = Blue
+operationStatus = Ok 200
+
+-- 3. First-Class Lazy Sequences
+naturalNumbers = lazy [1..]
+firstFiveNaturals = take 5 naturalNumbers
+
+-- 4. General Recursion via Explicit mu Operator
+mu recursiveFactorial 0 = 1
+mu recursiveFactorial targetNumber = targetNumber * recursiveFactorial (targetNumber - 1)
+
+-- 5. Output
+println "=== Vasuki Dependent Types & Lazy Streams ==="
+println "Head of Vect:"
+println firstElement
+println "First 5 natural numbers:"
+println firstFiveNaturals
+println "mu recursiveFactorial 6:"
+println (recursiveFactorial 6)

@@ -1,44 +1,44 @@
-# Rekursion, Loki, HTML & CSS Examples
+# Rekursion Language Family Examples
 
-This directory contains standalone, single-file reference examples demonstrating the **Rekursion** programming language ecosystem, the **Loki** frontend syntax, and **HTML & CSS integration using the Rekursion VM**.
+This directory contains standalone reference examples demonstrating the **Rekursion** core language and its polyglot dialect family: **Aloha**, **Frigga**, **Loki**, **Prakrit**, **QPure**, **RCSS**, **RHTML**, **Thor**, and **Vasuki**.
 
 ---
 
-## Directory Index
+## Language Family Subdirectories
+
+| Dialect | Directory | Extension | Description & Examples | Run Command |
+| :--- | :--- | :--- | :--- | :--- |
+| **Aloha** | [`aloha/`](./aloha/) | `.al` | Rust-inspired systems dialect without lifetime friction ([`aloha_fundamentals.al`](./aloha/aloha_fundamentals.al), [`aloha_pattern_matching.al`](./aloha/aloha_pattern_matching.al)). | `rek ./aloha/aloha_fundamentals.al` |
+| **Frigga** | [`frigga/`](./frigga/) | `.frigga` | Ruby/Elixir-inspired functional dialect with `define ... end`, `let ... in ... end`, and `\|>` ([`frigga_fundamentals.frigga`](./frigga/frigga_fundamentals.frigga), [`frigga_pipelines.frigga`](./frigga/frigga_pipelines.frigga)). | `rek ./frigga/frigga_fundamentals.frigga` |
+| **Loki** | [`loki/`](./loki/) | `.loki` | Functional JS-like frontend dialect with `recur`, `unless`, `match`, and `mu` ([`loki_fundamentals.loki`](./loki/loki_fundamentals.loki), [`loki_tail_recursion_and_guards.loki`](./loki/loki_tail_recursion_and_guards.loki), [`loki_data_structures_and_records.loki`](./loki/loki_data_structures_and_records.loki), [`loki_godel_minimization.loki`](./loki/loki_godel_minimization.loki)). | `rek ./loki/loki_fundamentals.loki` |
+| **Prakrit** | [`prakriti/`](./prakriti/) | `.prakrit` | Native Devanagari Sanskrit/Pāṇinian sūtra & śloka computation ([`prakrit_ganita.prakrit`](./prakriti/prakrit_ganita.prakrit), [`prakrit_sutra_recursion.prakrit`](./prakriti/prakrit_sutra_recursion.prakrit)). | `rek ./prakriti/prakrit_ganita.prakrit` |
+| **QPure** | [`qpure/`](./qpure/) | `.qp` | Linear quantum-pure functional dialect with `Qubit`, `H`, `X`, `cnot`, and `measure` ([`qpure_bell_entanglement.qp`](./qpure/qpure_bell_entanglement.qp), [`qpure_superposition_qrng.qp`](./qpure/qpure_superposition_qrng.qp)). | `rek qpure run ./qpure/qpure_bell_entanglement.qp` |
+| **RCSS** | [`rcss/`](./rcss/) | `.rcss` | MicroWeb design system stylesheets with `:root` tokens, `px`/`py`, and `&` nesting ([`rcss_design_tokens.rcss`](./rcss/rcss_design_tokens.rcss), [`rcss_spatial_cards.rcss`](./rcss/rcss_spatial_cards.rcss)). | Parsed by `lang/rcss` |
+| **RHTML** | [`rhtml/`](./rhtml/) | `.rhtml` | Server-rendered reactive templates and MicroWeb spatial layouts (`<row>`, `<col>`, `<spacer>`) ([`rhtml_server_template.rhtml`](./rhtml/rhtml_server_template.rhtml), [`rhtml_spatial_layout.rhtml`](./rhtml/rhtml_spatial_layout.rhtml)). | `rek ./rhtml/rhtml_server_template.rhtml` |
+| **Thor** | [`thor/`](./thor/) | `.thor` | Odin/Go-inspired data-oriented systems dialect with `record`, `where`, `recur`, and `\|>` ([`thor_fundamentals.thor`](./thor/thor_fundamentals.thor), [`thor_data_oriented.thor`](./thor/thor_data_oriented.thor)). | `rek ./thor/thor_fundamentals.thor` |
+| **Vasuki** | [`vasuki/`](./vasuki/) | `.vsk` | Layout-driven dependent GADT & HoTT dialect with `Vect`, `lazy`, `recur`, and `mu` ([`vasuki_fundamentals.vsk`](./vasuki/vasuki_fundamentals.vsk), [`vasuki_dependent_and_effects.vsk`](./vasuki/vasuki_dependent_and_effects.vsk)). | `rek ./vasuki/vasuki_fundamentals.vsk` |
+
+---
+
+## Core & Root-Level Examples
 
 | File | Language / Format | Description | Run Command |
 | :--- | :--- | :--- | :--- |
-| [`01_rekursion_basics.rek`](./01_rekursion_basics.rek) | Rekursion Core | Pure functions, Gödel bounded recursion (`recur`), no math operators (`add`, `mul`), immutable `let`. | `./out/rekursion ./rekursion/01_rekursion_basics.rek` |
-| [`02_rekursion_data_oriented_arrays.rek`](./02_rekursion_data_oriented_arrays.rek) | Rekursion Core | Data-Oriented Programming (DOP) with contiguous arrays (`array_make`, `array_get`, `array_slice`). | `./out/rekursion ./rekursion/02_rekursion_data_oriented_arrays.rek` |
-| [`03_rekursion_types_and_pattern_matching.rek`](./03_rekursion_types_and_pattern_matching.rek) | Rekursion Core | PascalCase types (`record Point`, `variant Shape`), `match` and fallback `unless` with guards (`:when`). | `./out/rekursion ./rekursion/03_rekursion_types_and_pattern_matching.rek` |
-| [`04_rekursion_godel_mu_minimization.rek`](./04_rekursion_godel_mu_minimization.rek) | Rekursion Core | Kurt Gödel's $\mu$-operator (unbounded minimization), `bounded_search`, `forall_bounded`, `exists_bounded`. | `./out/rekursion ./rekursion/04_rekursion_godel_mu_minimization.rek` |
-| [`05_rekursion_procedures_and_io.rek`](./05_rekursion_procedures_and_io.rek) | Rekursion Core | Side-effecting `procedure` with sequential `let`, mutation optimization (`set_var`), and formatted I/O. | `./out/rekursion ./rekursion/05_rekursion_procedures_and_io.rek` |
-| [`06_loki_fundamentals.loki`](./06_loki_fundamentals.loki) | Loki Frontend | Bare top-level bindings, pure `function` definitions, arithmetic lowering, and console logging. | `./out/rekursion ./rekursion/06_loki_fundamentals.loki` |
-| [`07_loki_tail_recursion_and_guards.loki`](./07_loki_tail_recursion_and_guards.loki) | Loki Frontend | Bounded tail recursion with `recur(...)`, multi-case & single-line `unless` guards, fallback values. | `./out/rekursion ./rekursion/07_loki_tail_recursion_and_guards.loki` |
-| [`08_loki_data_structures_and_records.loki`](./08_loki_data_structures_and_records.loki) | Loki Frontend | Array literals `[...]`, Object dictionaries `{ ... }`, and `match` pattern matching expressions. | `./out/rekursion ./rekursion/08_loki_data_structures_and_records.loki` |
-| [`09_loki_godel_minimization.loki`](./09_loki_godel_minimization.loki) | Loki Frontend | Kurt Gödel $\mu$-operator minimization blocks in Loki syntax (`root = mu n { ... }`) finding inverses. | `./out/rekursion ./rekursion/09_loki_godel_minimization.loki` |
-| [`10_server_rendered_page.rhtml`](./10_server_rendered_page.rhtml) | Rekursion VM Web | Server-side templating combining HTML, CSS variables, and embedded `<server>` recursive VM blocks. | `./out/rekursion ./rekursion/10_server_rendered_page.rhtml` |
-| [`11_dashboard_interactive.rhtml`](./11_dashboard_interactive.rhtml) | Rekursion VM Web | Full single-file Web Dashboard application with dark theme CSS, responsive flex layout, and VM data logic. | `./out/rekursion ./rekursion/11_dashboard_interactive.rhtml` |
-| [`12_microweb_spatial_component.html`](./12_microweb_spatial_component.html) | MicroWeb HTML | Declarative UI for Rekursion's SoA DOM engine using `<row>`, `<col>`, `<spacer>`, and box attributes. | Parsed by `lang/html` |
-| [`13_microweb_stylesheet.css`](./13_microweb_stylesheet.css) | MicroWeb CSS | CSS Design System for Rekursion's cascade engine with CSS variables, nesting (`&`), and `px`/`py`. | Parsed by `lang/css` |
-| [`14_microweb_ui_pipeline.rek`](./14_microweb_ui_pipeline.rek) | Rekursion Core | Data-oriented UI tree pipeline: flat SoA DOM arena, tail-recursive layout solver, and HTML5 emitter. | `./out/rekursion ./rekursion/14_microweb_ui_pipeline.rek` |
+| [`rekursion_basics.rek`](./rekursion_basics.rek) | Rekursion Core | Pure functions, Gödel bounded recursion (`recur`), named math primitives (`add`, `mul`), immutable `let`. | `rek ./rekursion_basics.rek` |
+| [`rekursion_data_oriented_arrays.rek`](./rekursion_data_oriented_arrays.rek) | Rekursion Core | Data-Oriented Programming (DOP) with contiguous arrays (`array_make`, `array_get`, `array_slice`). | `rek ./rekursion_data_oriented_arrays.rek` |
+| [`rekursion_types_and_pattern_matching.rek`](./rekursion_types_and_pattern_matching.rek) | Rekursion Core | PascalCase types (`record Point`, `variant Shape`), `match` and fallback `unless` with guards (`:when`). | `rek ./rekursion_types_and_pattern_matching.rek` |
+| [`rekursion_godel_mu_minimization.rek`](./rekursion_godel_mu_minimization.rek) | Rekursion Core | Kurt Gödel's $\mu$-operator (unbounded minimization), `bounded_search`, `forall_bounded`, `exists_bounded`. | `rek ./rekursion_godel_mu_minimization.rek` |
+| [`rekursion_procedures_and_io.rek`](./rekursion_procedures_and_io.rek) | Rekursion Core | Side-effecting `procedure` with sequential `let`, mutation optimization (`set_var`), and formatted I/O. | `rek ./rekursion_procedures_and_io.rek` |
+| [`microweb_ui_pipeline.rek`](./microweb_ui_pipeline.rek) | Rekursion Core | Data-oriented UI tree pipeline: flat SoA DOM arena, tail-recursive layout solver, and HTML5 emitter. | `rek ./microweb_ui_pipeline.rek` |
+| [`server_rendered_page.rhtml`](./server_rendered_page.rhtml) | RHTML | Server-side templating combining HTML, CSS variables, and embedded `<server>` recursive VM blocks. | `rek ./server_rendered_page.rhtml` |
+| [`dashboard_interactive.rhtml`](./dashboard_interactive.rhtml) | RHTML | Full single-file Web Dashboard application with dark theme CSS, responsive flex layout, and VM data logic. | `rek ./dashboard_interactive.rhtml` |
+| [`microweb_spatial_component.rhtml`](./microweb_spatial_component.rhtml) | RHTML | Declarative UI for Rekursion's SoA DOM engine using `<row>`, `<col>`, `<spacer>`, and box attributes. | Parsed by `lang/rhtml` |
+| [`microweb_stylesheet.rcss`](./microweb_stylesheet.rcss) | RCSS | CSS Design System for Rekursion's cascade engine with CSS variables, nesting (`&`), and `px`/`py`. | Parsed by `lang/rcss` |
 
 ---
 
 ## Architectural Highlights
 
-### 1. Rekursion Core Rules (`.rek`)
-- **Kurt Gödel Recursive Model**: General recursion is forbidden by default. Computation is driven by primitive bounded recursion (`recur`) and unbounded search (`mu`).
-- **Data-Oriented Programming (DOP)**: Prefers contiguous arrays over linked lists for hardware cache locality (`array`, `array_make`, `array_get`, `array_slice`).
-- **No Mathematical Operators**: Core syntax uses explicit names (`add`, `sub`, `mul`, `div`, `less_than`, `equal`).
-- **Strict Distinction**: `function` for pure expressions, `procedure`/`proc` for state mutation and side-effects.
-
-### 2. Loki Language (`.loki`)
-- Modern functional syntax with JavaScript familiarity that lowers directly into canonical Rekursion S-expressions.
-- Tail recursion via `recur(...)` and pattern matching guards via `unless` and `match`.
-- Gödel minimization via `mu n { ... }`.
-
-### 3. MicroWeb & Server-Side Templating (`.rhtml`, `.html`, `.css`)
-- **`.rhtml` Templates**: Evaluated natively by `./out/rekursion <file.rhtml>`. Computes server-side data models and generates clean HTML+CSS without external runtimes.
-- **MicroWeb Declarative UI**: First-class spatial primitives (`<row>`, `<col>`, `<spacer>`, `<stack>`) managed in flat Struct-of-Arrays (SoA) memory arenas.
-- **MicroWeb CSS**: CSS variables, native rule nesting (`&`), and directional box shorthands (`px`, `py`).
+1. **Rekursion Core (`.rek`)**: Pure applicative S-expression kernel enforcing Kurt Gödel's primitive bounded recursion (`recur`) and unbounded minimization (`mu`), with explicit separation between pure `function` and side-effecting `procedure`.
+2. **Surface Dialects**: **Aloha**, **Frigga**, **Loki**, **Prakrit**, **QPure**, **Thor**, and **Vasuki** all lower to the shared Rekursion applicative core while preserving domain-specific ergonomics (systems DOP, linear quantum types, native Devanagari sūtras, or dependent GADTs).
+3. **MicroWeb (`.rhtml`, `.rcss`)**: First-class spatial primitives (`<row>`, `<col>`, `<spacer>`, `<stack>`) and design-token stylesheets compiled into contiguous Struct-of-Arrays (SoA) DOM arenas.

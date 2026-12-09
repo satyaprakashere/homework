@@ -1,0 +1,26 @@
+<!-- ======================================================================= -->
+<!-- RHTML Dialect: Server-Side Reactive Template                            -->
+<!-- File: rhtml/rhtml_server_template.rhtml                                 -->
+<!-- Evaluates embedded server-side Loki blocks natively via Rekursion     -->
+<!-- ======================================================================= -->
+
+<server lang="loki">
+function formatTelemetrySummary(activeUsers, requestsPerMinute) {
+    totalRequests = activeUsers * requestsPerMinute
+    return "Active: " + activeUsers + " | Throughput: " + totalRequests + " req/min"
+}
+</server>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rekursion RHTML Server Template</title>
+</head>
+<body>
+  <main class="dashboard">
+    <h1>Sovereign Node Telemetry</h1>
+    <p><server>formatTelemetrySummary(48, 125)</server></p>
+  </main>
+</body>
+</html>

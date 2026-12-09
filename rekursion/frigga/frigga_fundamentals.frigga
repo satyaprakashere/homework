@@ -1,0 +1,33 @@
+# =============================================================================
+# Frigga Dialect: Fundamentals & Kurt Gödel Tail Recursion
+# File: frigga/frigga_fundamentals.frigga
+# Ruby/Elixir-inspired functional dialect with 'define ... end' and 'let ... in ... end'.
+# =============================================================================
+
+define fibonacciStep(currentTerm, nextTerm, remainingSteps)
+	if remainingSteps < 1
+		currentTerm
+	else
+		recur(nextTerm, currentTerm + nextTerm, remainingSteps - 1)
+	end
+end
+
+define factorialStep(counter, accumulator)
+	if counter < 2
+		accumulator
+	else
+		recur(counter - 1, accumulator * counter)
+	end
+end
+
+define squareNumber(inputValue)
+	inputValue * inputValue
+end
+
+let tenthFibonacci = fibonacciStep(0, 1, 10),
+    fiveFactorial = factorialStep(5, 1),
+    squaredValue = squareNumber(9) in
+	println(tenthFibonacci)
+	println(fiveFactorial)
+	println(squaredValue)
+end

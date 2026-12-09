@@ -1,0 +1,23 @@
+# =============================================================================
+# Frigga Dialect: Pipelines & Functional Composition
+# File: frigga/frigga_pipelines.frigga
+# Demonstrates pipeline transformations and nested let-in blocks.
+# =============================================================================
+
+define doubleValue(inputValue)
+	inputValue * 2
+end
+
+define addTen(inputValue)
+	inputValue + 10
+end
+
+define tripleValue(inputValue)
+	inputValue * 3
+end
+
+let initialSeed = 7 in
+	let pipedOutcome = initialSeed |> doubleValue |> addTen |> tripleValue in
+		println(pipedOutcome)
+	end
+end

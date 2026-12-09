@@ -1,0 +1,31 @@
+<!-- ======================================================================= -->
+<!-- RHTML Dialect: MicroWeb Spatial Layout & Server Data Binding            -->
+<!-- File: rhtml/rhtml_spatial_layout.rhtml                                  -->
+<!-- Combines MicroWeb spatial primitives (<row>, <col>, <spacer>) with      -->
+<!-- server-side Loki computation.                                           -->
+<!-- ======================================================================= -->
+
+<server lang="loki">
+function computeTotalMemoryMb(arenaCount, arenaSizeMb) {
+    return arenaCount * arenaSizeMb
+}
+</server>
+
+<col id="workspace-root" width="960" px="24" py="20" gap="16">
+  <row id="header-bar" height="56" px="16" py="10" gap="12" align="center">
+    <span class="title">Rekursion Spatial UI</span>
+    <spacer />
+    <span class="badge">SoA DOM</span>
+  </row>
+
+  <row id="metrics-row" gap="16">
+    <col class="metric-card" width="300" px="16" py="14" gap="8">
+      <span class="metric-label">Allocated Arenas</span>
+      <span class="metric-value">16</span>
+    </col>
+    <col class="metric-card" width="300" px="16" py="14" gap="8">
+      <span class="metric-label">Total Memory (MB)</span>
+      <span class="metric-value"><server>computeTotalMemoryMb(16, 64)</server></span>
+    </col>
+  </row>
+</col>

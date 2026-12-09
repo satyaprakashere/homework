@@ -1,0 +1,18 @@
+-- =============================================================================
+-- QPure Dialect: Bell State Entanglement & Deferred Measurement
+-- File: qpure/qpure_bell_entanglement.qp
+-- Linear quantum types ensure no-cloning and no-discarding of qubits.
+-- =============================================================================
+
+let createBellPair : () -> (Qubit, Qubit) = \() ->
+  let firstQubit = alloc() in
+  let secondQubit = alloc() in
+  let superposedQubit = H firstQubit in
+  cnot superposedQubit secondQubit
+
+-- Deferred measurement collapses the entangled pair into correlated classical bits
+let main : Dist (Bool, Bool) =
+  let (measuredFirst, measuredSecond) = createBellPair () in
+  let firstOutcome = measure measuredFirst in
+  let secondOutcome = measure measuredSecond in
+  (firstOutcome, secondOutcome)

@@ -1,0 +1,50 @@
+-- =============================================================================
+-- Vasuki Dialect (वासुकि): Fundamentals, Records, Pipelines & Totality
+-- File: vasuki/vasuki_fundamentals.vsk
+-- Zero-brace, layout-driven mathematical syntax with Go-like records and
+-- Haskell/Agda equational matching and Kurt Gödel totality.
+-- =============================================================================
+
+package main
+
+-- 1. Record Declaration & Dot Notation
+type Vector2D record
+  horizontal: Int
+  vertical: Int
+
+baseVector   = Vector2D 12 18
+vectorSum    = baseVector.horizontal + baseVector.vertical
+
+-- 2. Pure Functions with Separate Type Signatures & Pipelines
+addOffset : Int -> Int -> Int
+addOffset baseValue offsetValue = baseValue + offsetValue
+
+scaleByTwo : Int -> Int
+scaleByTwo inputValue = inputValue * 2
+
+pipedMetric = 5 |> scaleByTwo |> addOffset 10
+
+-- 3. Same-Line Where Clause
+squaredNorm : Int -> Int -> Int
+squaredNorm deltaHorizontal deltaVertical = horizontalSq + verticalSq where
+  horizontalSq = deltaHorizontal * deltaHorizontal
+  verticalSq   = deltaVertical * deltaVertical
+
+-- 4. Kurt Gödel Primitive Tail Recursion (recur)
+factorialStep : Nat -> Nat -> Nat
+factorialStep 0 accumulator = accumulator
+factorialStep currentNumber accumulator = recur (currentNumber - 1) (accumulator * currentNumber)
+
+factorial : Int -> Int
+factorial targetNumber = factorialStep targetNumber 1
+
+-- 5. Output
+println "=== Vasuki Dialect Fundamentals ==="
+println "Vector2D component sum:"
+println vectorSum
+println "Pipeline (5 |> scaleByTwo |> addOffset 10):"
+println pipedMetric
+println "Squared Norm (3, 4):"
+println (squaredNorm 3 4)
+println "Factorial (5!):"
+println (factorial 5)
