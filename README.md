@@ -63,3 +63,14 @@ Refer to individual toolchains as needed:
 - **Haskell**: `runhaskell haskell/qsort.hs`
 - **Lean**: `lake build` in `lean/`
 - **Typst**: `typst compile typst/HariPath.typ typst/HariPath.pdf`
+
+---
+
+## 🏆 Competitive Landscape & Sovereign Advantage
+
+| Dimension | Benchmark |
+| :--- | :--- |
+| **Direct Competitors** | Exercism, Rosetta Code, polyglot playgrounds |
+| **Where Competitors Excel** | Interactive web exercises and community solutions |
+| **Our Sovereign Advantage** | 35+ language systems lab including pure Go Doom engine and WebGPU compute |
+| **Next Gap-Closing Targets** | Automated cross-language benchmark matrix and interactive WebGPU demos |
