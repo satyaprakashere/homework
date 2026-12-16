@@ -74,3 +74,18 @@ Refer to individual toolchains as needed:
 | **Where Competitors Excel** | Interactive web exercises and community solutions |
 | **Our Sovereign Advantage** | 35+ language systems lab including pure Go Doom engine and WebGPU compute |
 | **Next Gap-Closing Targets** | Automated cross-language benchmark matrix and interactive WebGPU demos |
+
+---
+
+## 🧠 Cognitive Architecture (सांख्य एवं वेदान्त)
+
+Aligned with [samkhya_vedanta_cognitive_architecture_directive.md](../plans/active/samkhya_vedanta_cognitive_architecture_directive.md):
+
+| Layer / Faculty | Role in `homework/` |
+| :--- | :--- |
+| **अन्तःकरण: बुद्धि / महत्** | Algorithm & **पञ्चाङ्ग** astronomical solvers (`jyotishi`), raycasters (`goose`), and shader kernels |
+| **अन्तःकरण: अहङ्कार** | Per-language isolated experiment directories across 35+ toolchains |
+| **अन्तःकरण: मनस्** | Game loop ticks, compute dispatch queues, and benchmark runners |
+| **अन्तःकरण: चित्त** | WAD assets, ephemeris tables, and cross-language test fixtures |
+| **बाह्यकरण (ज्ञानेन्द्रिय / कर्मेन्द्रिय)** | CLI flags, WAD/data inputs (ingress) → WebGPU/framebuffer render & stdout metrics (egress) |
+| **पञ्चकोश** | **अन्नमय** (pixel/tensor buffers) → **प्राणमय** (frame/compute loops) → **मनोमय** (interactive demos) → **विज्ञानमय** (mathematical & **गणित** proofs) → **आनन्दमय** (verified experiment) |
